@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERSITY HUB — Kelajak shu yerdan boshlanadi!</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#061124',
+              900: '#0B1D3A',
+              800: '#132B52',
+              700: '#1D3E72',
+              600: '#2A5599',
+            },
+            gold: {
+              300: '#E5C675',
+              400: '#D6B054',
+              500: '#C89D3C',
+              600: '#A67F28',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Academic Styling & Print Rules */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-academic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .hero-overlay {
+      background: linear-gradient(125deg, rgba(6, 17, 36, 0.92) 0%, rgba(11, 29, 58, 0.80) 55%, rgba(11, 29, 58, 0.55) 100%);
+    }
+    .gold-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .gold-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 64px;
+      height: 3px;
+      background-color: #C89D3C;
+      border-radius: 999px;
+    }
+    .page-fade {
+      animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    .dark ::-webkit-scrollbar-track { background: #061124; }
+    ::-webkit-scrollbar-thumb { background: #0B1D3A; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C89D3C; }
+
+    /* Print Styling for Timetable */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-schedule, #printable-schedule * { visibility: visible; }
+      #printable-schedule {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-950 text-slate-300 text-xs border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center space-x-5">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="hidden sm:inline">Toshkent sh., Akademiklar shaharchasi, 1-uy</span>
+          <span class="sm:hidden">Toshkent, O'zbekiston</span>
+        </span>
+        <span class="hidden md:flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +998 (71) 200-45-00
+        </span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <!-- Language Switcher -->
+        <div class="relative inline-flex items-center bg-navy-900 rounded-md px-2 py-0.5 border border-white/10">
+          <svg class="w-3.5 h-3.5 text-gold-400 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          <select id="lang-selector" onchange="handleLangChange(this.value)" aria-label="Tilni tanlash" class="bg-transparent text-xs font-medium text-white focus:outline-none cursor-pointer">
+            <option value="UZ" class="bg-navy-900 text-white" selected>O'zbek (UZ)</option>
+            <option value="EN" class="bg-navy-900 text-white">English (EN)</option>
+            <option value="RU" class="bg-navy-900 text-white">Русский (RU)</option>
+          </select>
+        </div>
+        <span class="text-white/20">|</span>
+        <button onclick="navigate('schedule')" class="hover:text-gold-400 transition">Talaba portali</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- University Logo & Name -->
+        <a href="#home" onclick="event.preventDefault(); navigate('home')" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 dark:bg-gold-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform border border-gold-500/40">
+            <!-- Academic Crest SVG -->
+            <svg class="w-6 h-6 text-gold-400 dark:text-navy-950" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.2 6.1 12 2.7l6.8 3.4L12 9.5z"/>
+              <path d="M4 10.2v5.3c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-5.3l-8 4-8-4z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-academic font-extrabold text-lg sm:text-xl tracking-tight text-navy-900 dark:text-white leading-none">
+              UNIVERSITY <span class="text-gold-500">HUB</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-semibold mt-1">
+              Ilm • Innovatsiya • Kelajak
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center space-x-1" id="desktop-nav">
+          <button data-nav="home" onclick="navigate('home')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Bosh sahifa</button>
+          <button data-nav="about" onclick="navigate('about')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Universitet haqida</button>
+          <button data-nav="faculties" onclick="navigate('faculties')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Fakultetlar</button>
+          <button data-nav="students" onclick="navigate('students')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Talabalar</button>
+          <button data-nav="teachers" onclick="navigate('teachers')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">O'qituvchilar</button>
+          <button data-nav="schedule" onclick="navigate('schedule')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Dars jadvali</button>
+          <button data-nav="news" onclick="navigate('news')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Yangiliklar</button>
+          <button data-nav="contact" onclick="navigate('contact')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Aloqa</button>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Global Search Trigger -->
+          <button onclick="openGlobalSearch()" title="Qidiruv" aria-label="Qidiruv" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()" title="Tungi/Kunduzgi rejim" aria-label="Tungi rejim" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 transition">
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Login / Admin Button -->
+          <button id="header-auth-btn" onclick="handleAuthNav()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-navy-950 text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+            <span id="header-auth-label">Kirish</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button onclick="toggleMobileMenu()" aria-label="Menyu" class="xl:hidden p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 transition">
+            <svg id="hamburger-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="hamburger-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-white/10 px-4 pt-3 pb-6 space-y-1 shadow-xl">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Bosh sahifa</button>
+      <button onclick="navigate('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Universitet haqida</button>
+      <button onclick="navigate('faculties'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Fakultetlar</button>
+      <button onclick="navigate('students'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Talabalar</button>
+      <button onclick="navigate('teachers'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">O'qituvchilar</button>
+      <button onclick="navigate('schedule'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Dars jadvali</button>
+      <button onclick="navigate('news'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Yangiliklar</button>
+      <button onclick="navigate('contact'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-base font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Aloqa</button>
+      <div class="pt-3 border-t border-slate-200 dark:border-white/10">
+        <button onclick="handleAuthNav(); toggleMobileMenu()" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-semibold text-center">
+          Kirish / Admin Panel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC VIEWPORT -->
+  <main id="app-root" class="min-h-[75vh]"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-white/10 mt-20 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500 flex items-center justify-center">
+              <svg class="w-6 h-6 text-navy-950" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M4 10.2v5.3c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-5.3l-8 4-8-4z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-academic font-extrabold text-xl text-white">UNIVERSITY <span class="text-gold-400">HUB</span></div>
+              <div class="text-[10px] uppercase tracking-widest text-slate-400">Xalqaro Ta'lim Portali</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Zamonaviy ilm-fan, fundamental tadqiqotlar va raqamli innovatsiyalarni birlashtiruvchi xalqaro darajadagi oliy ta'lim muassasasi.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#social-tg" onclick="event.preventDefault(); showToast('Telegram rasmiy kanaliga o\'tildi')" aria-label="Telegram" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            </a>
+            <a href="#social-yt" onclick="event.preventDefault(); showToast('YouTube rasmiy kanaliga o\'tildi')" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#social-in" onclick="event.preventDefault(); showToast('LinkedIn sahifasiga o\'tildi')" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-academic text-white font-bold text-lg mb-4">Tezkor havolalar</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigate('about')" class="hover:text-gold-400 transition">Universitet haqida</button></li>
+            <li><button onclick="navigate('faculties')" class="hover:text-gold-400 transition">Fakultetlar va yo'nalishlar</button></li>
+            <li><button onclick="navigate('students')" class="hover:text-gold-400 transition">Talabalar katalogi</button></li>
+            <li><button onclick="navigate('teachers')" class="hover:text-gold-400 transition">Professor-o'qituvchilar</button></li>
+            <li><button onclick="navigate('schedule')" class="hover:text-gold-400 transition">Elektron dars jadvali</button></li>
+          </ul>
+        </div>
+
+        <!-- Academic Resources -->
+        <div>
+          <h4 class="font-academic text-white font-bold text-lg mb-4">Akademik bo'limlar</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigate('news')" class="hover:text-gold-400 transition">Ilmiy konferensiyalar</button></li>
+            <li><button onclick="navigate('news')" class="hover:text-gold-400 transition">Universitet yangiliklari</button></li>
+            <li><button onclick="navigate('contact')" class="hover:text-gold-400 transition">Qabul komissiyasi</button></li>
+            <li><button onclick="navigate('login')" class="hover:text-gold-400 transition">Admin boshqaruv paneli</button></li>
+            <li><button onclick="resetDemoDatabase()" class="text-slate-400 hover:text-gold-400 transition text-xs">Demo ma'lumotlarni yangilash</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="font-academic text-white font-bold text-lg mb-4">Bog'lanish</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>100174, Toshkent shahri, Olmazor tumani, Akademiklar shaharchasi, 1-uy</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>+998 (71) 200-45-00</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>info@universityhub.uz</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <p>© 2026 UNIVERSITY HUB. Barcha huquqlar himoyalangan.</p>
+        <p>Oliy ta'lim raqamli ekotizimi • Demo ma'lumotlar bilan jihozlangan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="global-search-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="bg-white dark:bg-navy-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden page-fade">
+      <div class="p-4 border-b border-slate-200 dark:border-white/10 flex items-center gap-3">
+        <svg class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="global-search-input" type="text" oninput="runGlobalSearch(this.value)" placeholder="Fakultet, talaba, o'qituvchi yoki yangilik qidiring..." class="w-full bg-transparent text-slate-900 dark:text-white focus:outline-none text-base" />
+        <button onclick="closeGlobalSearch()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold">ESC</button>
+      </div>
+      <div id="global-search-results" class="max-h-96 overflow-y-auto p-4 space-y-3 text-sm">
+        <p class="text-slate-400 text-center py-6">Qidirish uchun kamida 2 ta harf kiriting...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC DETAIL / LIGHTBOX MODAL -->
+  <div id="universal-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden max-h-[90vh] flex flex-col page-fade">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+        <h3 id="modal-title" class="font-academic font-bold text-xl text-navy-900 dark:text-white">Ma'lumot</h3>
+        <button onclick="closeUniversalModal()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Yuqoriga qaytish" class="fixed bottom-6 left-6 z-40 hidden w-11 h-11 rounded-full bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 shadow-lg hover:scale-110 transition flex items-center justify-center border border-gold-500/40 no-print">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- JAVASCRIPT APPLICATION ARCHITECTURE -->
+  <script>
+    // =========================================================================
+    // 1. REAL PHOTOGRAPHIC ASSETS (CURATED UNSPLASH CAMPUS, ACADEMIC & PORTRAIT URLS)
+    // =========================================================================
+    const PHOTOS = {
+      heroCampus: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=85",
+      aboutBuilding: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80",
+      library: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80",
+      lectureHall: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
+      computerLab: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+      graduation: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80",
+      scienceLab: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
+      economics: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+      engineering: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+      law: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+      medicine: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+      pedagogy: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80",
+      studentsStudy: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+      conference: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
+      fallback: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80"
+    };
+
+    function imgFallback(el) {
+      if (el.src !== PHOTOS.fallback) {
+        el.src = PHOTOS.fallback;
+      }
+    }
+
+    // =========================================================================
+    // 2. INITIAL DEMO DATABASE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'university_hub_db_v1';
+
+    const DEFAULT_DB = {
+      faculties: [
+        {
+          id: 'fac-it',
+          name: 'Axborot texnologiyalari fakulteti',
+          dean: 'Prof. Dr. Rustamov Akmaljon Anvarovich',
+          deanBio: 'Sun\'iy intellekt va taqsimlangan tizimlar bo\'yicha 18 yillik ilmiy-pedagogik tajribaga ega fan doktori.',
+          studentsCount: 3420,
+          teachersCount: 165,
+          photo: PHOTOS.computerLab,
+          shortDesc: 'Sun\'iy intellekt, dasturiy injiniring, kiberxavfsizlik va ma\'lumotlar ilmi bo\'yicha yetakchi kadrlar tayyorlash markazi.',
+          fullDesc: 'Axborot texnologiyalari fakulteti zamonaviy raqamli iqtisodiyot talablariga javob beradigan yuqori malakali IT-muhandislar, tadqiqotchilar va tizim arxitektorlarini tayyorlaydi. Fakultet qoshida 6 ta zamonaviy ilmiy laboratoriya va xalqaro IT-kompaniyalar bilan qo\'shma inkubatsiya markazlari faoliyat yuritadi.',
+          departments: ['Dasturiy injiniring kafedrasi', 'Sun\'iy intellekt va Data Science kafedrasi', 'Kiberxavfsizlik va tarmoqlar kafedrasi'],
+          programs: ['Dasturiy injiniring (Bakalavr)', 'Sun\'iy intellekt tizimlari (Bakalavr)', 'Kiberxavfsizlik (Bakalavr)', 'Ma\'lumotlar tahlili (Magistratura)']
+        },
+        {
+          id: 'fac-econ',
+          name: 'Iqtisodiyot fakulteti',
+          dean: 'DSc. Karimova Dilnoza Shavkatovna',
+          deanBio: 'Makroiqtisodiy siyosat va raqamli moliya yo\'nalishida xalqaro ekspert, iqtisodiyot fanlari doktori.',
+          studentsCount: 2890,
+          teachersCount: 142,
+          photo: PHOTOS.economics,
+          shortDesc: 'Global moliya bozorlari, makroekonomika, biznes boshqaruvi va raqamli tadbirkorlik sohasida ilg\'or ta\'lim.',
+          fullDesc: 'Iqtisodiyot fakulteti talabalarga nazariy iqtisodiy bilimlarni real biznes-keyslar, ekonometrik modellashtirish va xalqaro moliya standartlari bilan uyg\'un holda o\'zlashtirish imkonini beradi.',
+          departments: ['Makroiqtisodiyot va moliya kafedrasi', 'Xalqaro biznes va menejment kafedrasi', 'Raqamli iqtisodiyot kafedrasi'],
+          programs: ['Iqtisodiyot va moliya (Bakalavr)', 'Xalqaro biznes boshqaruvi (Bakalavr)', 'Biznes tahlili (Magistratura)']
+        },
+        {
+          id: 'fac-phil',
+          name: 'Filologiya fakulteti',
+          dean: 'Prof. Qodirov Bahrom To\'ychiyevich',
+          deanBio: 'Qiyosiy tilshunoslik va kompyuter lingvistikasi asoschilaridan biri, filologiya fanlari doktori.',
+          studentsCount: 2150,
+          teachersCount: 138,
+          photo: PHOTOS.library,
+          shortDesc: 'Xorijiy tillar, tarjima nazariyasi, jahon adabiyoti va kompyuter lingvistikasi yo\'nalishlari.',
+          fullDesc: 'Filologiya fakulteti ko\'p tilli muloqot madaniyati, sinxron tarjima texnologiyalari hamda zamonaviy matnshunoslik tadqiqotlarini xalqaro standartlar asosida olib boradi.',
+          departments: ['O\'zbek tilshunosligi kafedrasi', 'Ingliz filologiyasi va tarjima kafedrasi', 'Sharq va Yevropa tillari kafedrasi'],
+          programs: ['Ingliz tili va adabiyoti (Bakalavr)', 'Sinxron tarjima nazariyasi (Bakalavr)', 'Kompyuter lingvistikasi (Magistratura)']
+        },
+        {
+          id: 'fac-eng',
+          name: 'Muhandislik fakulteti',
+          dean: 'Prof. Ismoilov Sardorbek Olimovich',
+          deanBio: 'Robototexnika va qayta tiklanuvchi energiya tizimlari bo\'yicha 90 dan ortiq ilmiy ishlar muallifi.',
+          studentsCount: 2340,
+          teachersCount: 154,
+          photo: PHOTOS.engineering,
+          shortDesc: 'Mexatronika, robototexnika, yashil energetika va sanoat avtomatlashtirish muhandisligi.',
+          fullDesc: 'Muhandislik fakulteti amaliy konstruktorlik byurolari, 3D prototiplash ustaxonalari va energetika poligonlari orqali bo\'lajak muhandislarni real ishlab chiqarish jarayonlariga tayyorlaydi.',
+          departments: ['Robototexnika va mexatronika kafedrasi', 'Muqobil energetika kafedrasi', 'Materialshunoslik kafedrasi'],
+          programs: ['Mexatronika va robototexnika (Bakalavr)', 'Muqobil energiya manbalari (Bakalavr)', 'Sanoat tizimlari muhandisligi (Magistratura)']
+        },
+        {
+          id: 'fac-ped',
+          name: 'Pedagogika fakulteti',
+          dean: 'PhD. Nurmatova Malika Farhodovna',
+          deanBio: 'Ta\'lim menejmenti va innovatsion pedagogik texnologiyalar bo\'yicha yetakchi mutaxassis.',
+          studentsCount: 1620,
+          teachersCount: 96,
+          photo: PHOTOS.pedagogy,
+          shortDesc: 'Zamonaviy ta\'lim metodikasi, psixologiya va inklyuziv ta\'lim mutaxassislarini tayyorlash.',
+          fullDesc: 'Pedagogika fakulteti ilg\'or xalqaro ta\'lim tajribalari asosida yangi avlod o\'qituvchilari va ta\'lim psixologlarini shakllantiradi.',
+          departments: ['Umumiy pedagogika kafedrasi', 'Amaliy psixologiya kafedrasi', 'Ta\'lim menejmenti kafedrasi'],
+          programs: ['Pedagogika va psixologiya (Bakalavr)', 'Boshlang\'ich ta\'lim metodikasi (Bakalavr)', 'Ta\'lim muassasalarini boshqarish (Magistratura)']
+        },
+        {
+          id: 'fac-med',
+          name: 'Tibbiyot fakulteti',
+          dean: 'Prof. Abdullayev Javohir Rustamovich',
+          deanBio: 'Klinik tibbiyot va biotibbiyot muhandisligi bo\'yicha xalqaro ilmiy kengash a\'zosi.',
+          studentsCount: 1180,
+          teachersCount: 95,
+          photo: PHOTOS.medicine,
+          shortDesc: 'Klinik tibbiyot, biotibbiyot texnologiyalari va jamoat salomatligi bo\'yicha fundamental ta\'lim.',
+          fullDesc: 'Tibbiyot fakulteti universitet klinikasi va simulyatsion tibbiyot markazlari bilan hamkorlikda xalqaro darajadagi shifokor-tadqiqotchilarni yetishtiradi.',
+          departments: ['Fundamental tibbiyot kafedrasi', 'Ichki kasalliklar va jarrohlik kafedrasi', 'Biotibbiyot texnologiyalari kafedrasi'],
+          programs: ['Davolash ishi (Bakalavr)', 'Biotibbiyot muhandisligi (Bakalavr)', 'Jamoat salomatligi (Magistratura)']
+        },
+        {
+          id: 'fac-law',
+          name: 'Yuridik fakulteti',
+          dean: 'DSc. Tursunov Alisher Ravshanovich',
+          deanBio: 'Xalqaro huquq va raqamli huquqiy tartibga solish bo\'yicha yuridik fanlar doktori.',
+          studentsCount: 900,
+          teachersCount: 70,
+          photo: PHOTOS.law,
+          shortDesc: 'Xalqaro huquq, biznes huquqi, raqamli huquq va sud-huquq tizimi uchun yetuk yuristlar.',
+          fullDesc: 'Yuridik fakultet talabalari maxsus "Yuridik klinika" va sud zali simulyatorlarida amaliy ko\'nikmalarni egallab, xalqaro huquqiy tanlovlarda muvaffaqiyatli ishtirok etadilar.',
+          departments: ['Xalqaro huquq kafedrasi', 'Fuqarolik va biznes huquqi kafedrasi', 'Konstitutsiyaviy huquq kafedrasi'],
+          programs: ['Yurisprudensiya: Biznes huquqi (Bakalavr)', 'Xalqaro huquq (Bakalavr)', 'Raqamli texnologiyalar huquqi (Magistratura)']
+        }
+      ],
+      students: [
+        {
+          id: 'STU-2026-001',
+          fullName: 'Abdurahmonov Azizbek Davronovich',
+          facultyId: 'fac-it',
+          facultyName: 'Axborot texnologiyalari fakulteti',
+          direction: 'Dasturiy injiniring',
+          group: 'DI-301',
+          year: 3,
+          gpa: '4.85',
+          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
+          academicNote: 'Universitet stipendiyasi sovrindori, ACM ICPC mintaqaviy finalisti.'
+        },
+        {
+          id: 'STU-2026-002',
+          fullName: 'Sultonova Madinabonu Ulug\'bekovna',
+          facultyId: 'fac-econ',
+          facultyName: 'Iqtisodiyot fakulteti',
+          direction: 'Iqtisodiyot va moliya',
+          group: 'IQ-204',
+          year: 2,
+          gpa: '4.92',
+          photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',
+          academicNote: 'Xalqaro moliya olimpiadasi g\'olibasi, talabalar ilmiy jamiyati raisi.'
+        },
+        {
+          id: 'STU-2026-003',
+          fullName: 'Mirzayev Jasurbek Kamolovich',
+          facultyId: 'fac-eng',
+          facultyName: 'Muhandislik fakulteti',
+          direction: 'Mexatronika va robototexnika',
+          group: 'MR-401',
+          year: 4,
+          gpa: '4.74',
+          photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80',
+          academicNote: 'Avtonom dronlar laboratoriyasi yetakchi talaba-tadqiqotchisi.'
+        },
+        {
+          id: 'STU-2026-004',
+          fullName: 'Yusupova Nilufar Bahodirovna',
+          facultyId: 'fac-phil',
+          facultyName: 'Filologiya fakulteti',
+          direction: 'Ingliz tili va adabiyoti',
+          group: 'FL-102',
+          year: 1,
+          gpa: '4.80',
+          photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80',
+          academicNote: 'IELTS 8.0 sertifikat sohibasi, debatlarda universitet terma jamoasi a\'zosi.'
+        },
+        {
+          id: 'STU-2026-005',
+          fullName: 'Xolmatov Boburjon Sherzodovich',
+          facultyId: 'fac-law',
+          facultyName: 'Yuridik fakulteti',
+          direction: 'Xalqaro huquq',
+          group: 'YU-302',
+          year: 3,
+          gpa: '4.78',
+          photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80',
+          academicNote: 'Jessup xalqaro huquq musobaqasi ishtirokchisi.'
+        },
+        {
+          id: 'STU-2026-006',
+          fullName: 'Raximova Sevara Rustamovna',
+          facultyId: 'fac-med',
+          facultyName: 'Tibbiyot fakulteti',
+          direction: 'Davolash ishi',
+          group: 'TB-201',
+          year: 2,
+          gpa: '4.95',
+          photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80',
+          academicNote: 'Klinik anatomiya va neyrobiologiya to\'garagi sardori.'
+        }
+      ],
+      teachers: [
+        {
+          id: 'TCH-01',
+          fullName: 'Prof. Dr. Rustamov Akmaljon Anvarovich',
+          degree: 'Texnika fanlari doktori (DSc), Professor',
+          facultyId: 'fac-it',
+          facultyName: 'Axborot texnologiyalari fakulteti',
+          department: 'Sun\'iy intellekt va Data Science kafedrasi',
+          subjects: ['Mashinaviy o\'qitish', 'Neyron tarmoqlar', 'Algoritmlar nazariyasi'],
+          email: 'a.rustamov@universityhub.uz',
+          photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80',
+          bio: 'MIT va ETH Zurich universitetlarida ilmiy stajirovka o\'tagan. 120 dan ortiq Scopus maqolalari muallifi.'
+        },
+        {
+          id: 'TCH-02',
+          fullName: 'DSc. Karimova Dilnoza Shavkatovna',
+          degree: 'Iqtisodiyot fanlari doktori (DSc), Dotsent',
+          facultyId: 'fac-econ',
+          facultyName: 'Iqtisodiyot fakulteti',
+          department: 'Makroiqtisodiyot va moliya kafedrasi',
+          subjects: ['Makroiqtisodiy tahlil', 'Xalqaro moliya bozorlari'],
+          email: 'd.karimova@universityhub.uz',
+          photo: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=80',
+          bio: 'Jahon banki va Osiyo taraqqiyot banki loyihalarida maslahatchi sifatida ishtirok etgan.'
+        },
+        {
+          id: 'TCH-03',
+          fullName: 'Prof. Qodirov Bahrom To\'ychiyevich',
+          degree: 'Filologiya fanlari doktori (DSc), Professor',
+          facultyId: 'fac-phil',
+          facultyName: 'Filologiya fakulteti',
+          department: 'Ingliz filologiyasi va tarjima kafedrasi',
+          subjects: ['Qiyosiy tilshunoslik', 'Akademik yozuv', 'Tarjima nazariyasi'],
+          email: 'b.qodirov@universityhub.uz',
+          photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80',
+          bio: 'Oksford universiteti tashrif buyuruvchi professori, 8 ta darslik muallifi.'
+        },
+        {
+          id: 'TCH-04',
+          fullName: 'Prof. Ismoilov Sardorbek Olimovich',
+          degree: 'Texnika fanlari doktori (DSc), Professor',
+          facultyId: 'fac-eng',
+          facultyName: 'Muhandislik fakulteti',
+          department: 'Robototexnika va mexatronika kafedrasi',
+          subjects: ['Sanoat robototexnikasi', 'Boshqaruv nazariyasi'],
+          email: 's.ismoilov@universityhub.uz',
+          photo: 'https://images.unsplash.com/photo-1537511446984-935f663eb1f4?auto=format&fit=crop&w=500&q=80',
+          bio: 'Avtonom tizimlar va sanoat avtomatizatsiyasi bo\'yicha xalqaro patentlar egasi.'
+        },
+        {
+          id: 'TCH-05',
+          fullName: 'PhD. Nurmatova Malika Farhodovna',
+          degree: 'Pedagogika fanlari nomzodi (PhD), Dotsent',
+          facultyId: 'fac-ped',
+          facultyName: 'Pedagogika fakulteti',
+          department: 'Umumiy pedagogika kafedrasi',
+          subjects: ['Innovatsion pedagogika', 'Ta\'lim psixologiyasi'],
+          email: 'm.nurmatova@universityhub.uz',
+          photo: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80',
+          bio: 'Raqamli didaktika va zamonaviy baholash tizimlari bo\'yicha tadqiqotchi.'
+        },
+        {
+          id: 'TCH-06',
+          fullName: 'Prof. Abdullayev Javohir Rustamovich',
+          degree: 'Tibbiyot fanlari doktori (DSc), Professor',
+          facultyId: 'fac-med',
+          facultyName: 'Tibbiyot fakulteti',
+          department: 'Fundamental tibbiyot kafedrasi',
+          subjects: ['Klinik fiziologiya', 'Biotibbiyot asoslari'],
+          email: 'j.abdullayev@universityhub.uz',
+          photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80',
+          bio: '25 yillik klinik tajribaga ega olim, xalqaro tibbiyot jurnallari tahririyati a\'zosi.'
+        }
+      ],
+      schedule: [
+        { id: 'SCH-1', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Dushanba', startTime: '09:00', endTime: '10:20', subject: 'Sun\'iy intellekt asoslari', teacher: 'Prof. A. Rustamov', room: 'A-304 (AI Lab)', color: 'blue' },
+        { id: 'SCH-2', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Dushanba', startTime: '10:30', endTime: '11:50', subject: 'Taqsimlangan tizimlar', teacher: 'Dots. B. Alimov', room: 'A-210', color: 'gold' },
+        { id: 'SCH-3', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Seshanba', startTime: '09:00', endTime: '10:20', subject: 'Kiberxavfsizlik arxitekturasi', teacher: 'PhD. N. Zokirov', room: 'B-105', color: 'emerald' },
+        { id: 'SCH-4', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Chorshanba', startTime: '10:30', endTime: '11:50', subject: 'Bulutli texnologiyalar (Cloud)', teacher: 'Prof. A. Rustamov', room: 'A-304 (AI Lab)', color: 'indigo' },
+        { id: 'SCH-5', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Payshanba', startTime: '13:30', endTime: '14:50', subject: 'Dasturiy mahsulotlar muhandisligi', teacher: 'Dots. S. Tursunova', room: 'A-401', color: 'purple' },
+        { id: 'SCH-6', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Juma', startTime: '09:00', endTime: '10:20', subject: 'Ma\'lumotlar bazasi boshqaruvi', teacher: 'PhD. D. Oripov', room: 'B-202', color: 'amber' },
+        { id: 'SCH-7', facultyId: 'fac-it', direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Shanba', startTime: '10:30', endTime: '11:50', subject: 'Ilmiy tadqiqot seminari', teacher: 'Prof. A. Rustamov', room: 'Konferensiya zali', color: 'navy' },
+        { id: 'SCH-8', facultyId: 'fac-econ', direction: 'Iqtisodiyot va moliya', year: 2, group: 'IQ-204', day: 'Dushanba', startTime: '09:00', endTime: '10:20', subject: 'Makroiqtisodiy tahlil', teacher: 'DSc. D. Karimova', room: 'C-101', color: 'gold' },
+        { id: 'SCH-9', facultyId: 'fac-econ', direction: 'Iqtisodiyot va moliya', year: 2, group: 'IQ-204', day: 'Chorshanba', startTime: '10:30', endTime: '11:50', subject: 'Xalqaro moliya bozorlari', teacher: 'DSc. D. Karimova', room: 'C-205', color: 'emerald' },
+        { id: 'SCH-10', facultyId: 'fac-eng', direction: 'Mexatronika va robototexnika', year: 4, group: 'MR-401', day: 'Seshanba', startTime: '10:30', endTime: '11:50', subject: 'Sanoat robototexnikasi', teacher: 'Prof. S. Ismoilov', room: 'Robo-Lab 1', color: 'blue' }
+      ],
+      news: [
+        {
+          id: 'NEWS-01',
+          title: 'UNIVERSITY HUB xalqaro QS reytingida mintaqaning eng yaxshi 10 ta universiteti qatoriga kirdi',
+          category: 'Universitet yangiliklari',
+          date: '2026-12-05',
+          featured: true,
+          photo: PHOTOS.graduation,
+          shortDesc: 'Ilmiy nashrlar sifati, xalqaro hamkorlik va bitiruvchilarning ishga joylashish ko\'rsatkichlari bo\'yicha yuqori natija qayd etildi.',
+          content: 'UNIVERSITY HUB xalqaro akademik baholash agentligi tomonidan e\'lon qilingan yangi reytingda yuqori pog\'onani egalladi. So\'nggi o\'quv yilida universitetimizda 45 dan ortiq qo\'shma ilmiy loyihalar amalga oshirildi, xorijiy professor-o\'qituvchilar ulushi esa 28 foizga yetdi. Rektorat barcha professor-o\'qituvchilar va talabalarni ushbu tarixiy yutuq bilan tabriklaydi.'
+        },
+        {
+          id: 'NEWS-02',
+          title: 'Sun\'iy intellekt va Kvant hisoblash bo\'yicha yangi tadqiqot laboratoriyasi ochildi',
+          category: 'Ilmiy yangiliklar',
+          date: '2026-12-02',
+          featured: false,
+          photo: PHOTOS.scienceLab,
+          shortDesc: 'Axborot texnologiyalari fakultetida yuqori unumdorlikka ega GPU klasterlari bilan jihozlangan markaz ish boshladi.',
+          content: 'Yangi ilmiy markaz talabalar va doktorantlarga katta hajmdagi ma\'lumotlarni qayta ishlash, o\'zbek tili uchun tabiiy tilni qayta ishlash (NLP) modellarini yaratish hamda biotibbiyot tasvirlarini tahlil qilish imkonini beradi.'
+        },
+        {
+          id: 'NEWS-03',
+          title: 'Talabalar bahorgi innovatsion startaplar tanlovi (InnoHub 2026) boshlandi',
+          category: 'Talabalar hayoti',
+          date: '2026-11-28',
+          featured: false,
+          photo: PHOTOS.studentsStudy,
+          shortDesc: 'Eng yaxshi 10 ta talabalar loyihasiga universitetning venchur jamg\'armasidan grantlar ajratiladi.',
+          content: 'Tanlovda barcha fakultet talabalari o\'z jamoalari bilan ishtirok etishlari mumkin. Arizalar 20-dekabrgacha qabul qilinadi va final bosqichi universitetning bosh anjumanlar zalida bo\'lib o\'tadi.'
+        },
+        {
+          id: 'NEWS-04',
+          title: 'Markaziy Osiyo Oliy Ta\'lim Sammiti — 2026 xalqaro konferensiyasi',
+          category: 'Tadbirlar',
+          date: '2026-11-24',
+          featured: false,
+          photo: PHOTOS.conference,
+          shortDesc: '30 dan ortiq xorijiy universitet rektorlari ishtirokida ta\'lim transformatsiyasi muhokama qilinadi.',
+          content: 'Sammit doirasida qo\'shma diplom dasturlarini kengaytirish, talabalar almashinuvi va yashil kampus tashabbuslari bo\'yicha memorandumlar imzolanishi rejalashtirilgan.'
+        },
+        {
+          id: 'NEWS-05',
+          title: '2026/2027 o\'quv yili qishki sessiya va imtihonlar jadvali e\'lon qilindi',
+          category: 'E\'lonlar',
+          date: '2026-11-20',
+          featured: false,
+          photo: PHOTOS.lectureHall,
+          shortDesc: 'Barcha bakalavriat va magistratura yo\'nalishlari talabalari diqqatiga: oraliq va yakuniy nazorat muddatlari tasdiqlandi.',
+          content: 'Yakuniy nazorat imtihonlari joriy yilning 22-dekabridan boshlanadi. Talabalar o\'z shaxsiy kabinetlari va Dars jadvali bo\'limi orqali imtihon sanalari va auditoriyalarini tekshirishlari mumkin.'
+        }
+      ],
+      events: [
+        { id: 'EVT-1', day: '14', month: 'DEK', title: 'Xalqaro Sun\'iy Intellekt Simpoziumi', time: '10:00 — 16:00', location: 'Bosh bino, Katta majlislar zali', type: 'Konferensiya' },
+        { id: 'EVT-2', day: '18', month: 'DEK', title: 'Oksford universiteti professori bilan ochiq ma\'ruza', time: '14:00 — 16:00', location: 'Kutubxona anjumanlar xonasi', type: 'Seminar' },
+        { id: 'EVT-3', day: '21', month: 'DEK', title: 'UNIVERSITY HUB Qishki Simfonik Konserti', time: '18:00 — 20:30', location: 'Talabalar madaniyat saroyi', type: 'Madaniy tadbir' }
+      ]
+    };
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
+          return JSON.parse(JSON.stringify(DEFAULT_DB));
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+    }
+
+    function saveDB(db) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast("Saqlashda xatolik yuz berdi", "error");
+      }
+    }
+
+    let DB = loadDB();
+
+    function resetDemoDatabase() {
+      DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+      saveDB(DB);
+      showToast("Barcha demo ma'lumotlar boshlang'ich holatga qaytarildi!", "success");
+      renderCurrentRoute();
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & ROUTER
+    // =========================================================================
+    const state = {
+      route: 'home',
+      param: null,
+      isAdmin: sessionStorage.getItem('uhub_demo_admin') === 'true',
+      adminTab: 'faculties',
+      scheduleView: 'weekly', // 'weekly' | 'daily'
+      scheduleWeekOffset: 0,
+      scheduleFilter: {
+        facultyId: 'all',
+        direction: 'all',
+        year: 'all',
+        group: 'all',
+        day: 'all'
+      }
+    };
+
+    function navigate(route, param = null) {
+      state.route = route;
+      state.param = param;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateActiveNav();
+      renderCurrentRoute();
+    }
+
+    function updateActiveNav() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const isActive = (target === state.route) ||
+          (target === 'faculties' && state.route === 'faculty-details') ||
+          (target === 'students' && state.route === 'student-details') ||
+          (target === 'news' && state.route === 'news-details');
+        if (isActive) {
+          btn.classList.add('bg-navy-900', 'text-white', 'dark:bg-gold-500', 'dark:text-navy-950');
+          btn.classList.remove('text-slate-700', 'dark:text-slate-200', 'hover:bg-slate-100', 'dark:hover:bg-navy-800');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'dark:bg-gold-500', 'dark:text-navy-950');
+          btn.classList.add('text-slate-700', 'dark:text-slate-200', 'hover:bg-slate-100', 'dark:hover:bg-navy-800');
+        }
+      });
+
+      const authLabel = document.getElementById('header-auth-label');
+      if (authLabel) {
+        authLabel.textContent = state.isAdmin ? 'Admin Panel' : 'Kirish';
+      }
+    }
+
+    function handleAuthNav() {
+      if (state.isAdmin) {
+        navigate('admin');
+      } else {
+        navigate('login');
+      }
+    }
+
+    function renderCurrentRoute() {
+      const root = document.getElementById('app-root');
+      switch (state.route) {
+        case 'home': root.innerHTML = renderHomePage(); initCounters(); break;
+        case 'about': root.innerHTML = renderAboutPage(); break;
+        case 'faculties': root.innerHTML = renderFacultiesPage(); break;
+        case 'faculty-details': root.innerHTML = renderFacultyDetailsPage(state.param); break;
+        case 'students': root.innerHTML = renderStudentsPage(); break;
+        case 'student-details': root.innerHTML = renderStudentDetailsPage(state.param); break;
+        case 'teachers': root.innerHTML = renderTeachersPage(); break;
+        case 'schedule': root.innerHTML = renderSchedulePage(); break;
+        case 'news': root.innerHTML = renderNewsPage(); break;
+        case 'news-details': root.innerHTML = renderNewsDetailsPage(state.param); break;
+        case 'contact': root.innerHTML = renderContactPage(); break;
+        case 'login': root.innerHTML = renderLoginPage(); break;
+        case 'admin':
+          if (!state.isAdmin) { navigate('login'); return; }
+          root.innerHTML = renderAdminPage();
+          break;
+        default: root.innerHTML = renderHomePage(); initCounters();
+      }
+    }
+
+    // =========================================================================
+    // 4. PAGE RENDERERS
+    // =========================================================================
+
+    // --- 4.1 HOMEPAGE ---
+    function renderHomePage() {
+      const totalStudents = DB.faculties.reduce((s, f) => s + Number(f.studentsCount || 0), 0);
+      const totalTeachers = DB.faculties.reduce((s, f) => s + Number(f.teachersCount || 0), 0);
+      const popularFaculties = DB.faculties.slice(0, 4);
+      const latestNews = DB.news.slice(0, 3);
+
+      const galleryImages = [
+        { url: PHOTOS.heroCampus, title: 'Asosiy Akademik Kampus' },
+        { url: PHOTOS.library, title: 'Markaziy Ilmiy Kutubxona' },
+        { url: PHOTOS.computerLab, title: 'Sun\'iy Intellekt Laboratoriyasi' },
+        { url: PHOTOS.lectureHall, title: 'Katta Ma\'ruzalar Zali' },
+        { url: PHOTOS.graduation, title: 'Bitiruv Marosimi' },
+        { url: PHOTOS.studentsStudy, title: 'Talabalar Kovorking Markazi' }
+      ];
+
+      return `
+        <div class="page-fade">
+          <!-- HERO SECTION -->
+          <section class="relative min-h-[84vh] flex items-center overflow-hidden bg-navy-950">
+            <img src="${PHOTOS.heroCampus}" onerror="imgFallback(this)" alt="UNIVERSITY HUB asosiy kampusi" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000" />
+            <div class="hero-overlay absolute inset-0"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-white">
+              <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide">
+                  <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                  2026–2027 O'QUV YILI UCHUN QABUL VA AKADEMIK PORTAL
+                </div>
+                <h1 class="font-academic text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                  Kelajak shu yerdan <span class="text-gold-400 italic">boshlanadi!</span>
+                </h1>
+                <p class="text-base sm:text-xl text-slate-200 leading-relaxed max-w-2xl font-normal">
+                  UNIVERSITY HUB — fundamental ilm-fan, ilg'or texnologik innovatsiyalar va global akademik an'analarni birlashtiruvchi xalqaro darajadagi zamonaviy universitet.
+                </p>
+                <div class="pt-4 flex flex-wrap items-center gap-4">
+                  <button onclick="navigate('about')" class="px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm sm:text-base shadow-xl shadow-gold-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <span>Universitet haqida</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                  </button>
+                  <button onclick="navigate('faculties')" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5">
+                    Fakultetlarni ko'rish
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ANIMATED UNIVERSITY STATISTICS -->
+          <section class="relative -mt-12 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-navy-900 rounded-2xl shadow-xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-5 gap-6">
+              <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60">
+                <div class="font-academic text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-gold-400 counter" data-target="${DB.faculties.length}">0</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Fakultetlar soni</div>
+              </div>
+              <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60">
+                <div class="font-academic text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-gold-400 counter" data-target="${totalStudents}">0</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Talabalar soni</div>
+              </div>
+              <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60">
+                <div class="font-academic text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-gold-400 counter" data-target="${totalTeachers}">0</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Professor-o'qituvchilar</div>
+              </div>
+              <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60">
+                <div class="font-academic text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-gold-400 counter" data-target="54">0</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Ta'lim yo'nalishlari</div>
+              </div>
+              <div class="col-span-2 lg:col-span-1 text-center p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60">
+                <div class="font-academic text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-gold-400 counter" data-target="120">0</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">Xalqaro hamkorliklar</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABOUT UNIVERSITY SECTION -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-6 relative">
+                <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-white/10">
+                  <img src="${PHOTOS.aboutBuilding}" onerror="imgFallback(this)" loading="lazy" alt="Universitet bosh binosi" class="w-full h-[420px] object-cover hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="hidden sm:block absolute -bottom-6 -right-6 bg-navy-900 text-white p-6 rounded-2xl shadow-xl border border-gold-500/40 max-w-xs">
+                  <div class="text-gold-400 font-academic text-3xl font-bold">98.4%</div>
+                  <p class="text-xs text-slate-300 mt-1">Bitiruvchilarimizning o'qishni tamomlagandan so'ng 6 oy ichida nufuzli tashkilotlarga ishga joylashish ko'rsatkichi.</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-6">
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Akademik Mukammallik</div>
+                <h2 class="font-academic text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white gold-underline">
+                  Zamonaviy bilim va ilmiy kashfiyotlar maskani
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed pt-3">
+                  UNIVERSITY HUB — xalqaro ta'lim standartlari asosida tashkil etilgan ko'p tarmoqli tadqiqot universiteti. Biz talabalarga nafaqat chuqur nazariy bilim, balki global mehnat bozorida raqobatbardosh amaliy ko'nikmalarni taqdim etamiz.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 shadow-sm">
+                    <h4 class="font-academic font-bold text-navy-900 dark:text-gold-400 text-base">Missiyamiz</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Jamiyat taraqqiyotiga xizmat qiluvchi yetuk mutaxassislar va olimlarni tayyorlash.</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 shadow-sm">
+                    <h4 class="font-academic font-bold text-navy-900 dark:text-gold-400 text-base">Vizyonimiz</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">2030-yilga qadar Osiyoning yetakchi 50 ta tadqiqot universiteti safiga kirish.</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 shadow-sm">
+                    <h4 class="font-academic font-bold text-navy-900 dark:text-gold-400 text-base">Qadriyatlar</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Akademik halollik, innovatsion fikrlash, ochiqlik va o'zaro hurmat.</p>
+                  </div>
+                </div>
+
+                <div class="pt-2">
+                  <button onclick="navigate('about')" class="px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-navy-950 font-semibold text-sm transition inline-flex items-center gap-2">
+                    <span>Batafsil ma'lumot</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- POPULAR FACULTIES -->
+          <section class="bg-slate-100/80 dark:bg-navy-900/50 py-20 border-y border-slate-200/70 dark:border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Ta'lim Tuzilmasi</div>
+                  <h2 class="font-academic text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white mt-1">Mashhur fakultetlarimiz</h2>
+                </div>
+                <button onclick="navigate('faculties')" class="text-sm font-bold text-navy-900 dark:text-gold-400 hover:underline flex items-center gap-1">
+                  Barcha ${DB.faculties.length} ta fakultetni ko'rish →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${popularFaculties.map(fac => `
+                  <div onclick="navigate('faculty-details', '${fac.id}')" class="group cursor-pointer bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/80 dark:border-white/10 transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                      <img src="${fac.photo}" onerror="imgFallback(this)" loading="lazy" alt="${fac.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold">
+                        ${fac.studentsCount} talaba
+                      </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 class="font-academic font-bold text-lg text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">
+                          ${fac.name}
+                        </h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">
+                          ${fac.shortDesc}
+                        </p>
+                      </div>
+                      <div class="pt-4 mt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-navy-800 dark:text-gold-400">
+                        <span>${fac.programs.length} ta yo'nalish</span>
+                        <span>Batafsil →</span>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- LATEST NEWS & UPCOMING EVENTS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <!-- Latest News (8 cols) -->
+              <div class="lg:col-span-8">
+                <div class="flex items-end justify-between mb-8">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Axborot Xizmati</div>
+                    <h2 class="font-academic text-3xl font-bold text-navy-900 dark:text-white mt-1">So'nggi yangiliklar</h2>
+                  </div>
+                  <button onclick="navigate('news')" class="text-sm font-bold text-navy-900 dark:text-gold-400 hover:underline">Barchasi →</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  ${latestNews.map(item => `
+                    <article onclick="navigate('news-details', '${item.id}')" class="group cursor-pointer bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/80 dark:border-white/10 transition flex flex-col">
+                      <div class="h-44 overflow-hidden relative">
+                        <img src="${item.photo}" onerror="imgFallback(this)" loading="lazy" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-900/90 text-gold-400 text-[11px] font-semibold">
+                          ${item.category}
+                        </span>
+                      </div>
+                      <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div class="text-xs text-slate-400 mb-1.5">${formatDateUz(item.date)}</div>
+                          <h3 class="font-academic font-bold text-base text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition line-clamp-2">
+                            ${item.title}
+                          </h3>
+                          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 line-clamp-2">${item.shortDesc}</p>
+                        </div>
+                        <div class="pt-4 mt-3 text-xs font-bold text-navy-900 dark:text-gold-400">Batafsil o'qish →</div>
+                      </div>
+                    </article>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Upcoming Events (4 cols) -->
+              <div class="lg:col-span-4">
+                <div class="mb-8">
+                  <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Akademik Taqvimi</div>
+                  <h2 class="font-academic text-3xl font-bold text-navy-900 dark:text-white mt-1">Yaqin tadbirlar</h2>
+                </div>
+                <div class="space-y-4">
+                  ${DB.events.map(ev => `
+                    <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm hover:border-gold-500 transition flex items-start gap-4">
+                      <div class="w-14 h-16 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 flex flex-col items-center justify-center shrink-0">
+                        <span class="font-academic text-xl font-extrabold leading-none">${ev.day}</span>
+                        <span class="text-[10px] font-bold tracking-wider mt-1">${ev.month}</span>
+                      </div>
+                      <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">${ev.type}</span>
+                        <h4 class="font-bold text-sm text-navy-900 dark:text-white mt-0.5">${ev.title}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${ev.time} • ${ev.location}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CAMPUS GALLERY -->
+          <section class="bg-navy-950 text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Virtual Sayohat</div>
+                <h2 class="font-academic text-3xl sm:text-4xl font-bold mt-2">Kampus hayotidan lavhalar</h2>
+                <p class="text-sm text-slate-400 mt-3">Zamonaviy o'quv binolari, raqamli kutubxona va ilmiy laboratoriyalarimiz bilan tanishing.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${galleryImages.map(img => `
+                  <div onclick="openGalleryLightbox('${img.url}', '${img.title}')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/10">
+                    <img src="${img.url}" onerror="imgFallback(this)" loading="lazy" alt="${img.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                      <span class="font-academic font-bold text-base text-white">${img.title}</span>
+                      <span class="w-8 h-8 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-xs font-bold">+</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- 4.2 ABOUT UNIVERSITY PAGE ---
+    function renderAboutPage() {
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Bosh sahifa / Universitet haqida</div>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">UNIVERSITY HUB haqida</h1>
+              <p class="text-slate-300 max-w-2xl mt-4 text-base">Ilm-fan, texnologiya va ta'lim sifatida xalqaro mukammallikka intiluvchi zamonaviy universitet.</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div class="space-y-5">
+                <h2 class="font-academic text-3xl font-bold text-navy-900 dark:text-white gold-underline">Tarix va Akademik An'analar</h2>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed pt-4">
+                  UNIVERSITY HUB O'zbekiston oliy ta'lim tizimini xalqaro standartlar bilan integratsiya qilish, ilm-fan va ishlab chiqarish o'rtasida uzviy ko'prik yaratish maqsadida tashkil etilgan.
+                </p>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Bugungi kunda universitet tarkibida ${DB.faculties.length} ta fakultet, 24 ta kafedra, 18 ta ilmiy-tadqiqot laboratoriyasi hamda 450 000 dan ortiq bosma va elektron resurslarga ega Markaziy ilmiy kutubxona faoliyat yuritmoqda.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                  <div class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10">
+                    <div class="font-academic text-2xl font-bold text-gold-600 dark:text-gold-400">120+</div>
+                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">Xalqaro hamkor universitetlar</div>
+                  </div>
+                  <div class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10">
+                    <div class="font-academic text-2xl font-bold text-gold-600 dark:text-gold-400">35+</div>
+                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">Qo'shma diplom dasturlari</div>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10">
+                <img src="${PHOTOS.library}" onerror="imgFallback(this)" alt="Universitet kutubxonasi" class="w-full h-96 object-cover" />
+              </div>
+            </div>
+
+            <!-- Mission / Vision / Values -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="bg-white dark:bg-navy-900 p-8 rounded-2xl shadow-md border-t-4 border-gold-500">
+                <h3 class="font-academic text-2xl font-bold text-navy-900 dark:text-white">Missiya</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                  Tanqidiy fikrlaydigan, ilmiy tadqiqotlarga chanqoq va global miqyosda raqobatbardosh yetakchi kadrlarni tayyorlash orqali jamiyatning barqaror rivojlanishiga hissa qo'shish.
+                </p>
+              </div>
+              <div class="bg-white dark:bg-navy-900 p-8 rounded-2xl shadow-md border-t-4 border-navy-800 dark:border-gold-400">
+                <h3 class="font-academic text-2xl font-bold text-navy-900 dark:text-white">Vizyon</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                  Markaziy Osiyoda raqamli innovatsiyalar, fundamental fan va xalqaro ta'lim almashinuvining asosiy akademik markaziga aylanish.
+                </p>
+              </div>
+              <div class="bg-white dark:bg-navy-900 p-8 rounded-2xl shadow-md border-t-4 border-gold-500">
+                <h3 class="font-academic text-2xl font-bold text-navy-900 dark:text-white">Qadriyatlar</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                  Akademik halollik, ilmiy erkinlik, inklyuzivlik, innovatsiyaga intilish va ijtimoiy mas'uliyat har bir talaba va o'qituvchimizning bosh tamoyilidir.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 4.3 FACULTIES DIRECTORY PAGE ---
+    function renderFacultiesPage() {
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Bosh sahifa / Fakultetlar</div>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">Universitet fakultetlari</h1>
+              <p class="text-slate-300 max-w-2xl mt-3">Barcha ${DB.faculties.length} ta fakultet, ularning dekanatlari, kafedralari va ta'lim yo'nalishlari bilan tanishing.</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Filter & Search Bar -->
+            <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 mb-8 flex flex-col sm:flex-row gap-4">
+              <input id="fac-search" type="text" oninput="filterFaculties()" placeholder="Fakultet nomi yoki yo'nalish bo'yicha qidirish..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-gold-500" />
+              <select id="fac-sort" onchange="filterFaculties()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm focus:outline-none">
+                <option value="default">Tartiblash: Standart</option>
+                <option value="students">Talabalar soni bo'yicha</option>
+                <option value="teachers">O'qituvchilar soni bo'yicha</option>
+              </select>
+            </div>
+
+            <!-- Faculty Cards Grid -->
+            <div id="faculties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${renderFacultyCardsHTML(DB.faculties)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFacultyCardsHTML(list) {
+      if (!list.length) {
+        return `<div class="col-span-full text-center py-12 text-slate-500">So'rovingiz bo'yicha fakultet topilmadi.</div>`;
+      }
+      return list.map(fac => `
+        <div class="bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/80 dark:border-white/10 transition flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="${fac.photo}" onerror="imgFallback(this)" loading="lazy" alt="${fac.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
+              <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-bold">${fac.studentsCount} talaba</span>
+              <span class="px-2.5 py-1 rounded-lg bg-navy-900/80 backdrop-blur-sm">${fac.teachersCount} o'qituvchi</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-academic font-bold text-xl text-navy-900 dark:text-white">${fac.name}</h3>
+              <p class="text-xs font-semibold text-gold-600 dark:text-gold-400 mt-1">Dekan: ${fac.dean}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${fac.shortDesc}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${fac.programs.slice(0, 3).map(p => `<span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-navy-950 text-[11px] font-medium text-slate-700 dark:text-slate-300">${p}</span>`).join('')}
+              </div>
+            </div>
+            <button onclick="navigate('faculty-details', '${fac.id}')" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-navy-950 font-semibold text-sm transition">
+              Batafsil ko'rish
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterFaculties() {
+      const q = (document.getElementById('fac-search')?.value || '').toLowerCase();
+      const sort = document.getElementById('fac-sort')?.value || 'default';
+      let filtered = DB.faculties.filter(f =>
+        f.name.toLowerCase().includes(q) ||
+        f.shortDesc.toLowerCase().includes(q) ||
+        f.programs.some(p => p.toLowerCase().includes(q))
+      );
+      if (sort === 'students') filtered.sort((a, b) => b.studentsCount - a.studentsCount);
+      if (sort === 'teachers') filtered.sort((a, b) => b.teachersCount - a.teachersCount);
+      document.getElementById('faculties-grid').innerHTML = renderFacultyCardsHTML(filtered);
+    }
+
+    // --- 4.4 FACULTY DETAILS PAGE ---
+    function renderFacultyDetailsPage(facultyId) {
+      const fac = DB.faculties.find(f => f.id === facultyId) || DB.faculties[0];
+      const facTeachers = DB.teachers.filter(t => t.facultyId === fac.id);
+      const relatedNews = DB.news.slice(0, 2);
+
+      return `
+        <div class="page-fade">
+          <!-- Cover Banner -->
+          <div class="relative h-80 sm:h-96 bg-navy-950 overflow-hidden">
+            <img src="${fac.photo}" onerror="imgFallback(this)" alt="${fac.name}" class="w-full h-full object-cover opacity-45" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent"></div>
+            <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-10 text-white">
+              <button onclick="navigate('faculties')" class="text-xs font-bold text-gold-400 hover:underline mb-3 inline-flex items-center gap-1 w-fit">
+                ← Barcha fakultetlarga qaytish
+              </button>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold">${fac.name}</h1>
+              <div class="flex flex-wrap gap-4 mt-4 text-sm">
+                <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-bold">${fac.studentsCount} nafar talaba</span>
+                <span class="px-3 py-1 rounded-lg bg-white/15 backdrop-blur-md">${fac.teachersCount} nafar professor-o'qituvchi</span>
+                <span class="px-3 py-1 rounded-lg bg-white/15 backdrop-blur-md">${fac.departments.length} ta kafedra</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Main Content -->
+            <div class="lg:col-span-8 space-y-10">
+              <section class="bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+                <h2 class="font-academic text-2xl font-bold text-navy-900 dark:text-white mb-4">Fakultet haqida</h2>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${fac.fullDesc}</p>
+              </section>
+
+              <section class="bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+                <h2 class="font-academic text-2xl font-bold text-navy-900 dark:text-white mb-4">Kafedralar</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${fac.departments.map((d, idx) => `
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                      <span class="font-semibold text-sm">${d}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+
+              <section class="bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+                <h2 class="font-academic text-2xl font-bold text-navy-900 dark:text-white mb-4">Ta'lim yo'nalishlari</h2>
+                <div class="space-y-3">
+                  ${fac.programs.map(p => `
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200/70 dark:border-white/10 flex items-center justify-between">
+                      <span class="font-semibold text-sm text-navy-900 dark:text-white">${p}</span>
+                      <span class="text-xs px-2.5 py-1 rounded-md bg-gold-500/20 text-gold-700 dark:text-gold-300 font-semibold">Kunduzgi</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+
+              ${facTeachers.length ? `
+                <section>
+                  <h2 class="font-academic text-2xl font-bold text-navy-900 dark:text-white mb-4">Fakultet professor-o'qituvchilari</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${facTeachers.map(t => `
+                      <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 flex items-center gap-4">
+                        <img src="${t.photo}" onerror="imgFallback(this)" alt="${t.fullName}" class="w-16 h-16 rounded-xl object-cover" />
+                        <div>
+                          <h4 class="font-bold text-sm text-navy-900 dark:text-white">${t.fullName}</h4>
+                          <p class="text-xs text-gold-600 dark:text-gold-400">${t.degree}</p>
+                          <p class="text-xs text-slate-500 mt-1">${t.email}</p>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </section>
+              ` : ''}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-4 space-y-6">
+              <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400 mb-3">Fakultet Dekani</div>
+                <h3 class="font-academic font-bold text-lg text-navy-900 dark:text-white">${fac.dean}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${fac.deanBio}</p>
+                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-white/10 text-xs text-slate-500">
+                  Qabul kunlari: Seshanba va Payshanba (14:00 – 17:00)
+                </div>
+              </div>
+
+              <div class="bg-navy-900 text-white p-6 rounded-2xl shadow-md">
+                <h3 class="font-academic font-bold text-lg text-gold-400">Dars jadvalini tekshiring</h3>
+                <p class="text-xs text-slate-300 mt-2">Ushbu fakultet guruhlarining haftalik ma'ruza va seminar jadvallari.</p>
+                <button onclick="state.scheduleFilter.facultyId='${fac.id}'; navigate('schedule')" class="mt-4 w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-bold text-xs hover:bg-gold-400 transition">
+                  Fakultet dars jadvaliga o'tish
+                </button>
+              </div>
+
+              <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+                <h3 class="font-academic font-bold text-lg mb-4">Aloqador yangiliklar</h3>
+                <div class="space-y-4">
+                  ${relatedNews.map(n => `
+                    <div onclick="navigate('news-details', '${n.id}')" class="cursor-pointer group">
+                      <div class="text-[11px] text-slate-400">${formatDateUz(n.date)}</div>
+                      <h4 class="text-sm font-bold group-hover:text-gold-500 transition mt-0.5">${n.title}</h4>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 4.5 STUDENTS DIRECTORY & PROFILE ---
+    function renderStudentsPage() {
+      const groups = [...new Set(DB.students.map(s => s.group))];
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Bosh sahifa / Talabalar</div>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">Talabalar katalogi</h1>
+              <p class="text-slate-300 max-w-2xl mt-3">Faol va iqtidorli talabalarimizning namunaviy (demo) akademik profillari.</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Filters -->
+            <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <input id="stu-search" type="text" oninput="filterStudents()" placeholder="Talaba F.I.Sh. bo'yicha qidirish..." class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-gold-500" />
+              <select id="stu-faculty" onchange="filterStudents()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                <option value="all">Barcha fakultetlar</option>
+                ${DB.faculties.map(f => `<option value="${f.id}">${f.name}</option>`).join('')}
+              </select>
+              <select id="stu-year" onchange="filterStudents()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                <option value="all">Barcha kurslar</option>
+                <option value="1">1-kurs</option>
+                <option value="2">2-kurs</option>
+                <option value="3">3-kurs</option>
+                <option value="4">4-kurs</option>
+              </select>
+              <select id="stu-group" onchange="filterStudents()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                <option value="all">Barcha guruhlar</option>
+                ${groups.map(g => `<option value="${g}">${g}</option>`).join('')}
+              </select>
+            </div>
+
+            <div id="students-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${renderStudentCardsHTML(DB.students)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentCardsHTML(list) {
+      if (!list.length) return `<div class="col-span-full text-center py-12 text-slate-500">Tanlangan filtrlar bo'yicha talaba topilmadi.</div>`;
+      return list.map(s => `
+        <div onclick="navigate('student-details', '${s.id}')" class="group cursor-pointer bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-md hover:shadow-xl border border-slate-200/80 dark:border-white/10 transition flex flex-col justify-between">
+          <div class="flex items-center gap-4">
+            <img src="${s.photo}" onerror="imgFallback(this)" loading="lazy" alt="${s.fullName}" class="w-20 h-20 rounded-2xl object-cover border-2 border-gold-500/40" />
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 text-[11px] font-bold">
+                ${s.year}-kurs • ${s.group}
+              </span>
+              <h3 class="font-academic font-bold text-lg text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition mt-1.5">
+                ${s.fullName}
+              </h3>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Fakultet:</span><span class="font-semibold text-right">${s.facultyName}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Yo'nalish:</span><span class="font-semibold">${s.direction}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">GPA ko'rsatkichi:</span><span class="font-bold text-gold-600 dark:text-gold-400">${s.gpa} / 5.0</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterStudents() {
+      const q = (document.getElementById('stu-search')?.value || '').toLowerCase();
+      const fac = document.getElementById('stu-faculty')?.value || 'all';
+      const yr = document.getElementById('stu-year')?.value || 'all';
+      const grp = document.getElementById('stu-group')?.value || 'all';
+
+      const filtered = DB.students.filter(s =>
+        s.fullName.toLowerCase().includes(q) &&
+        (fac === 'all' || s.facultyId === fac) &&
+        (yr === 'all' || String(s.year) === yr) &&
+        (grp === 'all' || s.group === grp)
+      );
+      document.getElementById('students-grid').innerHTML = renderStudentCardsHTML(filtered);
+    }
+
+    function renderStudentDetailsPage(studentId) {
+      const s = DB.students.find(item => item.id === studentId) || DB.students[0];
+      return `
+        <div class="page-fade max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <button onclick="navigate('students')" class="text-sm font-bold text-navy-900 dark:text-gold-400 hover:underline mb-6 inline-flex items-center gap-1">
+            ← Talabalar katalogiga qaytish
+          </button>
+          <div class="bg-white dark:bg-navy-900 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10">
+            <div class="h-36 bg-gradient-to-r from-navy-950 via-navy-800 to-navy-900 relative">
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/10 text-gold-300 text-xs font-semibold">Demo Talaba Profili</span>
+            </div>
+            <div class="px-6 sm:px-10 pb-10">
+              <div class="flex flex-col sm:flex-row sm:items-end gap-6 -mt-16 mb-8">
+                <img src="${s.photo}" onerror="imgFallback(this)" alt="${s.fullName}" class="w-32 h-32 rounded-2xl object-cover border-4 border-white dark:border-navy-900 shadow-lg" />
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">Talaba ID: ${s.id}</div>
+                  <h1 class="font-academic text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mt-1">${s.fullName}</h1>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950">
+                  <div class="text-xs text-slate-400">Fakultet</div>
+                  <div class="font-bold text-sm mt-1">${s.facultyName}</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950">
+                  <div class="text-xs text-slate-400">Ta'lim yo'nalishi</div>
+                  <div class="font-bold text-sm mt-1">${s.direction}</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950">
+                  <div class="text-xs text-slate-400">Akademik guruh va kurs</div>
+                  <div class="font-bold text-sm mt-1">${s.group} (${s.year}-kurs)</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950">
+                  <div class="text-xs text-slate-400">O'quv yili va o'zlashtirish (GPA)</div>
+                  <div class="font-bold text-sm text-gold-600 dark:text-gold-400 mt-1">2026–2027 • GPA: ${s.gpa}</div>
+                </div>
+              </div>
+
+              <div class="mt-6 p-5 rounded-2xl bg-gold-500/10 border border-gold-500/30">
+                <h4 class="font-bold text-sm text-navy-900 dark:text-gold-300">Akademik yutuqlar va faollik</h4>
+                <p class="text-sm text-slate-700 dark:text-slate-300 mt-1">${s.academicNote}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 4.6 TEACHERS DIRECTORY ---
+    function renderTeachersPage() {
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Bosh sahifa / O'qituvchilar</div>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">Professor-o'qituvchilar</h1>
+              <p class="text-slate-300 max-w-2xl mt-3">Xalqaro tajribaga ega olimlar, fan doktorlari va yetakchi mutaxassislar jamoasi.</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white dark:bg-navy-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 mb-8 flex flex-col sm:flex-row gap-4">
+              <input id="tch-search" type="text" oninput="filterTeachers()" placeholder="O'qituvchi ismi yoki fan nomi bo'yicha qidirish..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-gold-500" />
+              <select id="tch-faculty" onchange="filterTeachers()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                <option value="all">Barcha fakultetlar</option>
+                ${DB.faculties.map(f => `<option value="${f.id}">${f.name}</option>`).join('')}
+              </select>
+            </div>
+
+            <div id="teachers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${renderTeacherCardsHTML(DB.teachers)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeacherCardsHTML(list) {
+      if (!list.length) return `<div class="col-span-full text-center py-12 text-slate-500">O'qituvchi topilmadi.</div>`;
+      return list.map(t => `
+        <div onclick="openTeacherModal('${t.id}')" class="group cursor-pointer bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-md hover:shadow-xl border border-slate-200/80 dark:border-white/10 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4">
+              <img src="${t.photo}" onerror="imgFallback(this)" loading="lazy" alt="${t.fullName}" class="w-20 h-20 rounded-2xl object-cover border-2 border-gold-500/40" />
+              <div>
+                <h3 class="font-academic font-bold text-lg text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">${t.fullName}</h3>
+                <p class="text-xs font-semibold text-gold-600 dark:text-gold-400 mt-1">${t.degree}</p>
+              </div>
+            </div>
+            <div class="mt-4 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+              <p><span class="text-slate-400">Fakultet:</span> ${t.facultyName}</p>
+              <p><span class="text-slate-400">Kafedra:</span> ${t.department}</p>
+              <p><span class="text-slate-400">Email:</span> ${t.email}</p>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${(t.subjects || []).map(sub => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-navy-950 text-[11px] font-medium">${sub}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-white/10 text-xs font-bold text-navy-900 dark:text-gold-400">
+            To'liq profilni ko'rish →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTeachers() {
+      const q = (document.getElementById('tch-search')?.value || '').toLowerCase();
+      const fac = document.getElementById('tch-faculty')?.value || 'all';
+      const filtered = DB.teachers.filter(t =>
+        (t.fullName.toLowerCase().includes(q) || (t.subjects || []).some(s => s.toLowerCase().includes(q))) &&
+        (fac === 'all' || t.facultyId === fac)
+      );
+      document.getElementById('teachers-grid').innerHTML = renderTeacherCardsHTML(filtered);
+    }
+
+    function openTeacherModal(id) {
+      const t = DB.teachers.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('modal-title').textContent = t.fullName;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <img src="${t.photo}" onerror="imgFallback(this)" alt="${t.fullName}" class="w-28 h-28 rounded-2xl object-cover border-2 border-gold-500" />
+            <div>
+              <div class="text-xs font-bold text-gold-600 dark:text-gold-400">${t.degree}</div>
+              <h4 class="font-academic font-bold text-xl mt-1">${t.fullName}</h4>
+              <p class="text-xs text-slate-500 mt-1">${t.facultyName} • ${t.department}</p>
+              <p class="text-xs font-semibold text-navy-800 dark:text-gold-300 mt-1">Email: ${t.email}</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 text-sm leading-relaxed">
+            ${t.bio || 'Universitetning yetakchi professor-o\'qituvchilaridan biri.'}
+          </div>
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">O'qitadigan fanlari</h5>
+            <div class="flex flex-wrap gap-2">
+              ${(t.subjects || []).map(s => `<span class="px-3 py-1.5 rounded-lg bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950 text-xs font-semibold">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('universal-modal').classList.remove('hidden');
+    }
+
+    // --- 4.7 CLASS SCHEDULE SYSTEM ---
+    function renderSchedulePage() {
+      const days = ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+      const todayIdx = new Date().getDay(); // 0=Sun, 1=Mon...6=Sat
+      const currentDayName = todayIdx >= 1 && todayIdx <= 6 ? days[todayIdx - 1] : 'Dushanba';
+
+      const groups = [...new Set(DB.schedule.map(s => s.group))];
+      const directions = [...new Set(DB.schedule.map(s => s.direction))];
+
+      const filtered = DB.schedule.filter(item => {
+        const f = state.scheduleFilter;
+        return (f.facultyId === 'all' || item.facultyId === f.facultyId) &&
+               (f.direction === 'all' || item.direction === f.direction) &&
+               (f.year === 'all' || String(item.year) === f.year) &&
+               (f.group === 'all' || item.group === f.group) &&
+               (f.day === 'all' || item.day === f.day);
+      });
+
+      const weekLabel = state.scheduleWeekOffset === 0
+        ? 'Joriy o\'quv haftasi'
+        : state.scheduleWeekOffset > 0
+          ? `+${state.scheduleWeekOffset}-hafta (Keyingi)`
+          : `${state.scheduleWeekOffset}-hafta (Oldingi)`;
+
+      const colorMap = {
+        blue: 'border-l-4 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40',
+        gold: 'border-l-4 border-gold-500 bg-amber-50/70 dark:bg-amber-950/30',
+        emerald: 'border-l-4 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30',
+        indigo: 'border-l-4 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/30',
+        purple: 'border-l-4 border-purple-600 bg-purple-50/70 dark:bg-purple-950/30',
+        amber: 'border-l-4 border-orange-500 bg-orange-50/70 dark:bg-orange-950/30',
+        navy: 'border-l-4 border-navy-800 bg-slate-100 dark:bg-navy-800/70'
+      };
+
+      const visibleDays = state.scheduleView === 'daily'
+        ? [state.scheduleFilter.day !== 'all' ? state.scheduleFilter.day : currentDayName]
+        : (state.scheduleFilter.day !== 'all' ? [state.scheduleFilter.day] : days);
+
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-14 border-b border-white/10 no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Elektron Ta'lim Tizimi</div>
+                <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">Dars jadvali</h1>
+                <p class="text-slate-300 mt-2 text-sm">Fakultet, yo'nalish, kurs va guruhingiz bo'yicha haftalik hamda kunlik dars jadvallari.</p>
+              </div>
+              <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm inline-flex items-center gap-2 w-fit shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Jadvalni chop etish</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+            <!-- Filter Controls -->
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 no-print">
+              <select onchange="updateScheduleFilter('facultyId', this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                <option value="all" ${state.scheduleFilter.facultyId === 'all' ? 'selected' : ''}>Fakultet: Barchasi</option>
+                ${DB.faculties.map(f => `<option value="${f.id}" ${state.scheduleFilter.facultyId === f.id ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+
+              <select onchange="updateScheduleFilter('direction', this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                <option value="all" ${state.scheduleFilter.direction === 'all' ? 'selected' : ''}>Yo'nalish: Barchasi</option>
+                ${directions.map(d => `<option value="${d}" ${state.scheduleFilter.direction === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+
+              <select onchange="updateScheduleFilter('year', this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                <option value="all" ${state.scheduleFilter.year === 'all' ? 'selected' : ''}>Kurs: Barchasi</option>
+                <option value="1" ${state.scheduleFilter.year === '1' ? 'selected' : ''}>1-kurs</option>
+                <option value="2" ${state.scheduleFilter.year === '2' ? 'selected' : ''}>2-kurs</option>
+                <option value="3" ${state.scheduleFilter.year === '3' ? 'selected' : ''}>3-kurs</option>
+                <option value="4" ${state.scheduleFilter.year === '4' ? 'selected' : ''}>4-kurs</option>
+              </select>
+
+              <select onchange="updateScheduleFilter('group', this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                <option value="all" ${state.scheduleFilter.group === 'all' ? 'selected' : ''}>Guruh: Barchasi</option>
+                ${groups.map(g => `<option value="${g}" ${state.scheduleFilter.group === g ? 'selected' : ''}>Guruh: ${g}</option>`).join('')}
+              </select>
+
+              <select onchange="updateScheduleFilter('day', this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                <option value="all" ${state.scheduleFilter.day === 'all' ? 'selected' : ''}>Hafta kuni: Barchasi</option>
+                ${days.map(d => `<option value="${d}" ${state.scheduleFilter.day === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- View Switcher & Week Navigation -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 no-print">
+              <div class="flex items-center gap-2">
+                <button onclick="state.scheduleView='weekly'; renderCurrentRoute()" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.scheduleView === 'weekly' ? 'bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950' : 'bg-slate-100 dark:bg-navy-950'}">
+                  Haftalik ko'rinish
+                </button>
+                <button onclick="state.scheduleView='daily'; renderCurrentRoute()" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.scheduleView === 'daily' ? 'bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950' : 'bg-slate-100 dark:bg-navy-950'}">
+                  Kunlik ko'rinish
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="state.scheduleWeekOffset--; renderCurrentRoute()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-950 text-xs font-bold hover:bg-gold-500/20">← Oldingi hafta</button>
+                <button onclick="state.scheduleWeekOffset=0; state.scheduleFilter.day='all'; renderCurrentRoute()" class="px-3.5 py-2 rounded-xl bg-gold-500/20 text-gold-700 dark:text-gold-300 text-xs font-bold">Bugun (${currentDayName})</button>
+                <button onclick="state.scheduleWeekOffset++; renderCurrentRoute()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-950 text-xs font-bold hover:bg-gold-500/20">Keyingi hafta →</button>
+              </div>
+            </div>
+
+            <!-- Printable Timetable Container -->
+            <div id="printable-schedule" class="bg-white dark:bg-navy-900 rounded-2xl shadow-md border border-slate-200 dark:border-white/10 p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-6 border-b border-slate-200 dark:border-white/10 gap-2">
+                <div>
+                  <h2 class="font-academic text-xl font-bold text-navy-900 dark:text-white">UNIVERSITY HUB — Dars Jadvali (${weekLabel})</h2>
+                  <p class="text-xs text-slate-500">Tanlangan guruh: ${state.scheduleFilter.group === 'all' ? 'Barcha guruhlar' : state.scheduleFilter.group}</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 w-fit">
+                  Bugungi kun: ${currentDayName}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${visibleDays.map(dayName => {
+                  const dayLessons = filtered
+                    .filter(x => x.day === dayName)
+                    .sort((a, b) => a.startTime.localeCompare(b.startTime));
+                  const isToday = dayName === currentDayName;
+
+                  return `
+                    <div class="rounded-2xl border ${isToday ? 'border-gold-500 ring-2 ring-gold-500/30' : 'border-slate-200 dark:border-white/10'} overflow-hidden flex flex-col">
+                      <div class="px-4 py-3 ${isToday ? 'bg-navy-900 text-gold-400' : 'bg-slate-100 dark:bg-navy-950 text-navy-900 dark:text-white'} flex items-center justify-between">
+                        <span class="font-academic font-bold text-base">${dayName}</span>
+                        ${isToday ? '<span class="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded bg-gold-500 text-navy-950">Bugun</span>' : ''}
+                      </div>
+                      <div class="p-4 space-y-3 flex-1 bg-slate-50/40 dark:bg-navy-900/40">
+                        ${dayLessons.length ? dayLessons.map(l => `
+                          <div class="p-3.5 rounded-xl shadow-xs ${colorMap[l.color] || colorMap.blue}">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                              <span>${l.startTime} – ${l.endTime}</span>
+                              <span class="px-2 py-0.5 rounded bg-white/80 dark:bg-navy-950 text-navy-900 dark:text-gold-400">${l.group}</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-navy-900 dark:text-white mt-1">${l.subject}</h4>
+                            <div class="mt-2 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                              <span>${l.teacher}</span>
+                              <span class="font-semibold">Xona: ${l.room}</span>
+                            </div>
+                          </div>
+                        `).join('') : `
+                          <div class="text-center py-8 text-xs text-slate-400">Ushbu kunda darslar belgilanmagan</div>
+                        `}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateScheduleFilter(key, value) {
+      state.scheduleFilter[key] = value;
+      renderCurrentRoute();
+    }
+
+    // --- 4.8 NEWS PORTAL & ARTICLE DETAILS ---
+    function renderNewsPage() {
+      const categories = ['Barchasi', 'Universitet yangiliklari', 'Ilmiy yangiliklar', 'Talabalar hayoti', 'Tadbirlar', 'E\'lonlar'];
+      const featured = DB.news.find(n => n.featured) || DB.news[0];
+
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Bosh sahifa / Yangiliklar</div>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">Yangiliklar va e'lonlar</h1>
+              <p class="text-slate-300 max-w-2xl mt-3">Universitet hayotidagi eng muhim voqealar, ilmiy kashfiyotlar va rasmiy e'lonlar.</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+            <!-- Featured News Hero Card -->
+            ${featured ? `
+              <div onclick="navigate('news-details', '${featured.id}')" class="group cursor-pointer bg-white dark:bg-navy-900 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 h-72 sm:h-96 overflow-hidden">
+                  <img src="${featured.photo}" onerror="imgFallback(this)" alt="${featured.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="lg:col-span-5 p-8 flex flex-col justify-center space-y-4">
+                  <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold">Asosiy yangilik</span>
+                    <span class="text-xs text-slate-400">${formatDateUz(featured.date)}</span>
+                  </div>
+                  <h2 class="font-academic text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">
+                    ${featured.title}
+                  </h2>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${featured.shortDesc}</p>
+                  <div class="pt-2 text-sm font-bold text-navy-900 dark:text-gold-400">To'liq o'qish →</div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Category Tabs & Search -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2" id="news-cat-tabs">
+                ${categories.map((c, i) => `
+                  <button onclick="filterNews('${c}', this)" class="news-cat-btn px-4 py-2 rounded-xl text-xs font-bold transition ${i === 0 ? 'bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950' : 'bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10'}">
+                    ${c}
+                  </button>
+                `).join('')}
+              </div>
+              <input id="news-search" type="text" oninput="filterNews()" placeholder="Yangilik qidirish..." class="px-4 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 text-sm sm:w-64" />
+            </div>
+
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${renderNewsCardsHTML(DB.news)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let activeNewsCategory = 'Barchasi';
+    function filterNews(cat = null, btnEl = null) {
+      if (cat) {
+        activeNewsCategory = cat;
+        document.querySelectorAll('.news-cat-btn').forEach(b => {
+          b.classList.remove('bg-navy-900', 'text-white', 'dark:bg-gold-500', 'dark:text-navy-950');
+          b.classList.add('bg-white', 'dark:bg-navy-900', 'border', 'border-slate-200', 'dark:border-white/10');
+        });
+        if (btnEl) {
+          btnEl.classList.add('bg-navy-900', 'text-white', 'dark:bg-gold-500', 'dark:text-navy-950');
+        }
+      }
+      const q = (document.getElementById('news-search')?.value || '').toLowerCase();
+      const filtered = DB.news.filter(n =>
+        (activeNewsCategory === 'Barchasi' || n.category === activeNewsCategory) &&
+        (n.title.toLowerCase().includes(q) || n.shortDesc.toLowerCase().includes(q))
+      );
+      document.getElementById('news-grid').innerHTML = renderNewsCardsHTML(filtered);
+    }
+
+    function renderNewsCardsHTML(list) {
+      if (!list.length) return `<div class="col-span-full text-center py-12 text-slate-500">Yangiliklar topilmadi.</div>`;
+      return list.map(item => `
+        <article onclick="navigate('news-details', '${item.id}')" class="group cursor-pointer bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/80 dark:border-white/10 transition flex flex-col">
+          <div class="h-52 overflow-hidden relative">
+            <img src="${item.photo}" onerror="imgFallback(this)" loading="lazy" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-navy-900/90 text-gold-400 text-xs font-semibold">${item.category}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs text-slate-400 mb-2">${formatDateUz(item.date)}</div>
+              <h3 class="font-academic font-bold text-lg text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition">${item.title}</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${item.shortDesc}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100 dark:border-white/10 text-xs font-bold text-navy-900 dark:text-gold-400">Batafsil o'qish →</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderNewsDetailsPage(newsId) {
+      const article = DB.news.find(n => n.id === newsId) || DB.news[0];
+      const related = DB.news.filter(n => n.id !== article.id).slice(0, 3);
+
+      return `
+        <div class="page-fade max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <button onclick="navigate('news')" class="text-sm font-bold text-navy-900 dark:text-gold-400 hover:underline mb-6 inline-flex items-center gap-1">
+            ← Barcha yangiliklarga qaytish
+          </button>
+
+          <article class="bg-white dark:bg-navy-900 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10">
+            <img src="${article.photo}" onerror="imgFallback(this)" alt="${article.title}" class="w-full h-72 sm:h-[420px] object-cover" />
+            <div class="p-6 sm:p-10 space-y-6">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold">${article.category}</span>
+                <span class="text-xs text-slate-400">${formatDateUz(article.date)}</span>
+              </div>
+              <h1 class="font-academic text-2xl sm:text-4xl font-bold text-navy-900 dark:text-white leading-tight">
+                ${article.title}
+              </h1>
+              <p class="text-base sm:text-lg font-medium text-slate-700 dark:text-slate-200 border-l-4 border-gold-500 pl-4">
+                ${article.shortDesc}
+              </p>
+              <div class="text-slate-600 dark:text-slate-300 leading-relaxed space-y-4 text-base">
+                <p>${article.content}</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="mt-14">
+            <h3 class="font-academic text-2xl font-bold text-navy-900 dark:text-white mb-6">O'xshash yangiliklar</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${related.map(r => `
+                <div onclick="navigate('news-details', '${r.id}')" class="cursor-pointer bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-gold-500 transition">
+                  <img src="${r.photo}" onerror="imgFallback(this)" alt="${r.title}" class="w-full h-32 object-cover rounded-xl mb-3" />
+                  <div class="text-[11px] text-slate-400">${formatDateUz(r.date)}</div>
+                  <h4 class="font-academic font-bold text-sm mt-1 line-clamp-2">${r.title}</h4>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 4.9 CONTACT PAGE ---
+    function renderContactPage() {
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-900 text-white py-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Bosh sahifa / Aloqa</div>
+              <h1 class="font-academic text-3xl sm:text-5xl font-bold mt-2">Biz bilan bog'laning</h1>
+              <p class="text-slate-300 max-w-2xl mt-3">Qabul komissiyasi, rektorat va xalqaro hamkorlik bo'limlari savollaringizga javob berishga tayyor.</p>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm space-y-5">
+                <h3 class="font-academic text-2xl font-bold text-navy-900 dark:text-white">Aloqa ma'lumotlari</h3>
+                <div class="space-y-4 text-sm">
+                  <div>
+                    <div class="text-xs text-slate-400">Manzil</div>
+                    <div class="font-semibold mt-0.5">100174, Toshkent shahri, Olmazor tumani, Akademiklar shaharchasi, 1-uy</div>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400">Ishonch telefoni va Qabul</div>
+                    <div class="font-semibold mt-0.5">+998 (71) 200-45-00 • +998 (71) 200-45-01</div>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400">Elektron pochta</div>
+                    <div class="font-semibold mt-0.5">info@universityhub.uz • admission@universityhub.uz</div>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400">Ish vaqti</div>
+                    <div class="font-semibold mt-0.5">Dushanba – Shanba: 08:30 dan 18:00 gacha</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form onsubmit="submitContactForm(event)" class="bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 shadow-md space-y-5">
+                <h3 class="font-academic text-2xl font-bold text-navy-900 dark:text-white">Murojaat yuborish</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1.5">Ism va familiyangiz *</label>
+                    <input id="c-name" type="text" required placeholder="Masalan: Jasur Karimov" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1.5">Email yoki telefon *</label>
+                    <input id="c-contact" type="text" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Murojaat mavzusi</label>
+                  <select id="c-topic" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                    <option>Qabul 2026–2027 masalalari</option>
+                    <option>O'qishni ko'chirish va tiklash</option>
+                    <option>Xalqaro hamkorlik va grantlar</option>
+                    <option>Boshqa savollar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Xabar matni *</label>
+                  <textarea id="c-msg" rows="4" required placeholder="Savolingizni batafsil yozing..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm"></textarea>
+                </div>
+                <button type="submit" class="px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-navy-950 font-bold text-sm transition">
+                  Xabarni yuborish
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Murojaatingiz muvaffaqiyatli qabul qilindi! Tez orada javob beramiz.", "success");
+    }
+
+    // --- 4.10 DEMO LOGIN & ADMIN DASHBOARD ---
+    function renderLoginPage() {
+      return `
+        <div class="page-fade max-w-md mx-auto px-4 py-16">
+          <div class="bg-white dark:bg-navy-900 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-white/10 space-y-6">
+            <div class="text-center">
+              <div class="w-14 h-14 rounded-2xl bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 mx-auto flex items-center justify-center font-academic font-extrabold text-xl">
+                UH
+              </div>
+              <h1 class="font-academic text-2xl font-bold mt-4 text-navy-900 dark:text-white">Tizimga kirish</h1>
+              <p class="text-xs text-slate-500 mt-1">Universitet axborot tizimi boshqaruv paneli</p>
+            </div>
+
+            <!-- Clear Demo Authentication Notice -->
+            <div class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-xs text-amber-900 dark:text-amber-200">
+              <strong>Demo kirish rejimi:</strong> Ushbu prototip faqat frontend (localStorage) asosida ishlaydi. Demo login: <code>admin</code> / parol: <code>admin123</code>
+            </div>
+
+            <form onsubmit="handleDemoLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Login</label>
+                <input id="login-user" type="text" value="admin" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Parol</label>
+                <input id="login-pass" type="password" value="admin123" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-navy-950 font-bold text-sm transition">
+                Admin panelga kirish
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleDemoLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value.trim();
+      if (u === 'admin' && p === 'admin123') {
+        state.isAdmin = true;
+        sessionStorage.setItem('uhub_demo_admin', 'true');
+        showToast("Demo Admin panelga xush kelibsiz!", "success");
+        navigate('admin');
+      } else {
+        showToast("Login yoki parol noto'g'ri (Demo: admin / admin123)", "error");
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      sessionStorage.removeItem('uhub_demo_admin');
+      showToast("Tizimdan chiqildi", "info");
+      navigate('home');
+    }
+
+    function renderAdminPage() {
+      const tabs = [
+        { id: 'faculties', label: `Fakultetlar (${DB.faculties.length})` },
+        { id: 'students', label: `Talabalar (${DB.students.length})` },
+        { id: 'teachers', label: `O'qituvchilar (${DB.teachers.length})` },
+        { id: 'schedule', label: `Dars jadvali (${DB.schedule.length})` },
+        { id: 'news', label: `Yangiliklar (${DB.news.length})` }
+      ];
+
+      return `
+        <div class="page-fade">
+          <div class="bg-navy-950 text-white py-10 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="px-2.5 py-1 rounded bg-gold-500 text-navy-950 text-[11px] font-extrabold uppercase">Demo Boshqaruv Paneli</span>
+                <h1 class="font-academic text-2xl sm:text-4xl font-bold mt-2">UNIVERSITY HUB — Admin Dashboard</h1>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="resetDemoDatabase()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">Boshlang'ich holatga qaytarish</button>
+                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Chiqish</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+              <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+                <div class="text-xs text-slate-400">Fakultetlar</div>
+                <div class="font-academic text-3xl font-bold text-navy-900 dark:text-gold-400 mt-1">${DB.faculties.length}</div>
+              </div>
+              <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+                <div class="text-xs text-slate-400">Talabalar</div>
+                <div class="font-academic text-3xl font-bold text-navy-900 dark:text-gold-400 mt-1">${DB.students.length}</div>
+              </div>
+              <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+                <div class="text-xs text-slate-400">O'qituvchilar</div>
+                <div class="font-academic text-3xl font-bold text-navy-900 dark:text-gold-400 mt-1">${DB.teachers.length}</div>
+              </div>
+              <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+                <div class="text-xs text-slate-400">Dars jadvallari</div>
+                <div class="font-academic text-3xl font-bold text-navy-900 dark:text-gold-400 mt-1">${DB.schedule.length}</div>
+              </div>
+              <div class="col-span-2 lg:col-span-1 bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+                <div class="text-xs text-slate-400">Yangiliklar</div>
+                <div class="font-academic text-3xl font-bold text-navy-900 dark:text-gold-400 mt-1">${DB.news.length}</div>
+              </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-white/10 pb-4">
+              ${tabs.map(t => `
+                <button onclick="state.adminTab='${t.id}'; renderCurrentRoute()" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${state.adminTab === t.id ? 'bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950' : 'bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10'}">
+                  ${t.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Active Admin Tab Workspace -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-white/10 shadow-sm">
+              ${renderAdminTabContent()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminTabContent() {
+      if (state.adminTab === 'faculties') {
+        return `
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-academic text-xl font-bold">Fakultetlarni boshqarish</h2>
+            <button onclick="openAdminForm('faculties')" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold">+ Yangi fakultet qo'shish</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-slate-200 dark:border-white/10 text-xs uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">Fakultet nomi</th>
+                  <th class="py-3 px-3">Dekan</th>
+                  <th class="py-3 px-3">Talabalar</th>
+                  <th class="py-3 px-3 text-right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                ${DB.faculties.map(f => `
+                  <tr>
+                    <td class="py-3 px-3 font-semibold">${f.name}</td>
+                    <td class="py-3 px-3 text-xs">${f.dean}</td>
+                    <td class="py-3 px-3">${f.studentsCount}</td>
+                    <td class="py-3 px-3 text-right space-x-2">
+                      <button onclick="openAdminForm('faculties', '${f.id}')" class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">Tahrirlash</button>
+                      <button onclick="deleteAdminItem('faculties', '${f.id}')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-600 text-xs font-bold">O'chirish</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (state.adminTab === 'students') {
+        return `
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-academic text-xl font-bold">Talabalarni boshqarish</h2>
+            <button onclick="openAdminForm('students')" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold">+ Yangi talaba qo'shish</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-slate-200 dark:border-white/10 text-xs uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">F.I.Sh.</th>
+                  <th class="py-3 px-3">Fakultet</th>
+                  <th class="py-3 px-3">Guruh / Kurs</th>
+                  <th class="py-3 px-3 text-right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                ${DB.students.map(s => `
+                  <tr>
+                    <td class="py-3 px-3 font-semibold">${s.fullName}</td>
+                    <td class="py-3 px-3 text-xs">${s.facultyName}</td>
+                    <td class="py-3 px-3 text-xs">${s.group} (${s.year}-kurs)</td>
+                    <td class="py-3 px-3 text-right space-x-2">
+                      <button onclick="openAdminForm('students', '${s.id}')" class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">Tahrirlash</button>
+                      <button onclick="deleteAdminItem('students', '${s.id}')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-600 text-xs font-bold">O'chirish</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (state.adminTab === 'teachers') {
+        return `
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-academic text-xl font-bold">O'qituvchilarni boshqarish</h2>
+            <button onclick="openAdminForm('teachers')" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold">+ Yangi o'qituvchi qo'shish</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-slate-200 dark:border-white/10 text-xs uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">F.I.Sh.</th>
+                  <th class="py-3 px-3">Ilmiy daraja</th>
+                  <th class="py-3 px-3">Fakultet</th>
+                  <th class="py-3 px-3 text-right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                ${DB.teachers.map(t => `
+                  <tr>
+                    <td class="py-3 px-3 font-semibold">${t.fullName}</td>
+                    <td class="py-3 px-3 text-xs">${t.degree}</td>
+                    <td class="py-3 px-3 text-xs">${t.facultyName}</td>
+                    <td class="py-3 px-3 text-right space-x-2">
+                      <button onclick="openAdminForm('teachers', '${t.id}')" class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">Tahrirlash</button>
+                      <button onclick="deleteAdminItem('teachers', '${t.id}')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-600 text-xs font-bold">O'chirish</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (state.adminTab === 'schedule') {
+        return `
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-academic text-xl font-bold">Dars jadvalini boshqarish</h2>
+            <button onclick="openAdminForm('schedule')" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold">+ Yangi dars qo'shish</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-slate-200 dark:border-white/10 text-xs uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">Kun / Vaqt</th>
+                  <th class="py-3 px-3">Fan nomi</th>
+                  <th class="py-3 px-3">Guruh / Xona</th>
+                  <th class="py-3 px-3 text-right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                ${DB.schedule.map(s => `
+                  <tr>
+                    <td class="py-3 px-3 text-xs font-bold">${s.day} (${s.startTime}-${s.endTime})</td>
+                    <td class="py-3 px-3 font-semibold">${s.subject} <span class="block text-[11px] font-normal text-slate-400">${s.teacher}</span></td>
+                    <td class="py-3 px-3 text-xs">${s.group} • ${s.room}</td>
+                    <td class="py-3 px-3 text-right space-x-2">
+                      <button onclick="openAdminForm('schedule', '${s.id}')" class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">Tahrirlash</button>
+                      <button onclick="deleteAdminItem('schedule', '${s.id}')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-600 text-xs font-bold">O'chirish</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-academic text-xl font-bold">Yangiliklar va e'lonlarni boshqarish</h2>
+          <button onclick="openAdminForm('news')" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold">+ Yangi maqola qo'shish</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-slate-200 dark:border-white/10 text-xs uppercase text-slate-400">
+              <tr>
+                <th class="py-3 px-3">Sarlavha</th>
+                <th class="py-3 px-3">Kategoriya</th>
+                <th class="py-3 px-3">Sana</th>
+                <th class="py-3 px-3 text-right">Amallar</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              ${DB.news.map(n => `
+                <tr>
+                  <td class="py-3 px-3 font-semibold max-w-md truncate">${n.title}</td>
+                  <td class="py-3 px-3 text-xs">${n.category}</td>
+                  <td class="py-3 px-3 text-xs">${n.date}</td>
+                  <td class="py-3 px-3 text-right space-x-2">
+                    <button onclick="openAdminForm('news', '${n.id}')" class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">Tahrirlash</button>
+                    <button onclick="deleteAdminItem('news', '${n.id}')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-600 text-xs font-bold">O'chirish</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. ADMIN CRUD MODALS & HANDLERS
+    // =========================================================================
+    function openAdminForm(type, id = null) {
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const isEdit = Boolean(id);
+
+      if (type === 'faculties') {
+        const item = isEdit ? DB.faculties.find(x => x.id === id) : { name: '', dean: '', studentsCount: 1200, teachersCount: 80, shortDesc: '' };
+        modalTitle.textContent = isEdit ? 'Fakultetni tahrirlash' : 'Yangi fakultet qo\'shish';
+        modalBody.innerHTML = `
+          <form onsubmit="saveAdminForm(event, 'faculties', '${id || ''}')" class="space-y-4">
+            <div><label class="block text-xs font-bold mb-1">Fakultet nomi *</label><input id="af-name" required value="${item.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Dekan F.I.Sh. *</label><input id="af-dean" required value="${item.dean}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Talabalar soni</label><input id="af-stu" type="number" required value="${item.studentsCount}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">O'qituvchilar soni</label><input id="af-tch" type="number" required value="${item.teachersCount}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Qisqacha tavsif *</label><textarea id="af-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">${item.shortDesc}</textarea></div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-sm">Saqlash</button>
+          </form>
+        `;
+      } else if (type === 'students') {
+        const item = isEdit ? DB.students.find(x => x.id === id) : { fullName: '', facultyId: DB.faculties[0]?.id, direction: 'Dasturiy injiniring', group: 'DI-101', year: 1, gpa: '4.70' };
+        modalTitle.textContent = isEdit ? 'Talaba ma\'lumotini tahrirlash' : 'Yangi talaba qo\'shish';
+        modalBody.innerHTML = `
+          <form onsubmit="saveAdminForm(event, 'students', '${id || ''}')" class="space-y-4">
+            <div><label class="block text-xs font-bold mb-1">Talaba F.I.Sh. *</label><input id="as-name" required value="${item.fullName}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Fakultet</label>
+              <select id="as-fac" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                ${DB.faculties.map(f => `<option value="${f.id}" ${item.facultyId === f.id ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Yo'nalish *</label><input id="as-dir" required value="${item.direction}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Guruh *</label><input id="as-grp" required value="${item.group}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Kurs (1-4)</label><input id="as-yr" type="number" min="1" max="4" required value="${item.year}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">GPA</label><input id="as-gpa" required value="${item.gpa}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-sm">Saqlash</button>
+          </form>
+        `;
+      } else if (type === 'teachers') {
+        const item = isEdit ? DB.teachers.find(x => x.id === id) : { fullName: '', degree: 'PhD, Dotsent', facultyId: DB.faculties[0]?.id, department: 'Kafedra', email: 'teacher@universityhub.uz' };
+        modalTitle.textContent = isEdit ? 'O\'qituvchini tahrirlash' : 'Yangi o\'qituvchi qo\'shish';
+        modalBody.innerHTML = `
+          <form onsubmit="saveAdminForm(event, 'teachers', '${id || ''}')" class="space-y-4">
+            <div><label class="block text-xs font-bold mb-1">F.I.Sh. *</label><input id="at-name" required value="${item.fullName}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Ilmiy daraja *</label><input id="at-deg" required value="${item.degree}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Fakultet</label>
+              <select id="at-fac" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                ${DB.faculties.map(f => `<option value="${f.id}" ${item.facultyId === f.id ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Email *</label><input id="at-email" type="email" required value="${item.email}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-sm">Saqlash</button>
+          </form>
+        `;
+      } else if (type === 'schedule') {
+        const item = isEdit ? DB.schedule.find(x => x.id === id) : { facultyId: DB.faculties[0]?.id, direction: 'Dasturiy injiniring', year: 3, group: 'DI-301', day: 'Dushanba', startTime: '09:00', endTime: '10:20', subject: '', teacher: '', room: 'A-101' };
+        modalTitle.textContent = isEdit ? 'Dars jadvalini tahrirlash' : 'Yangi dars qo\'shish';
+        modalBody.innerHTML = `
+          <form onsubmit="saveAdminForm(event, 'schedule', '${id || ''}')" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Hafta kuni</label>
+                <select id="asc-day" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                  ${['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'].map(d => `<option ${item.day === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+              <div><label class="block text-xs font-bold mb-1">Guruh *</label><input id="asc-grp" required value="${item.group}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Fan nomi *</label><input id="asc-sub" required value="${item.subject}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">O'qituvchi *</label><input id="asc-tch" required value="${item.teacher}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Auditoriya *</label><input id="asc-room" required value="${item.room}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Boshlanish vaqti</label><input id="asc-start" required value="${item.startTime}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">Tugash vaqti</label><input id="asc-end" required value="${item.endTime}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-sm">Saqlash</button>
+          </form>
+        `;
+      } else {
+        const item = isEdit ? DB.news.find(x => x.id === id) : { title: '', category: 'Universitet yangiliklari', date: '2026-12-09', shortDesc: '', content: '' };
+        modalTitle.textContent = isEdit ? 'Yangilikni tahrirlash' : 'Yangi maqola qo\'shish';
+        modalBody.innerHTML = `
+          <form onsubmit="saveAdminForm(event, 'news', '${id || ''}')" class="space-y-4">
+            <div><label class="block text-xs font-bold mb-1">Sarlavha *</label><input id="an-title" required value="${item.title}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Kategoriya</label>
+                <select id="an-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">
+                  ${['Universitet yangiliklari', 'Ilmiy yangiliklar', 'Talabalar hayoti', 'Tadbirlar', 'E\'lonlar'].map(c => `<option ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div><label class="block text-xs font-bold mb-1">Sana</label><input id="an-date" type="date" required value="${item.date}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm" /></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Qisqa mazmuni *</label><textarea id="an-short" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">${item.shortDesc}</textarea></div>
+            <div><label class="block text-xs font-bold mb-1">To'liq matn *</label><textarea id="an-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 text-sm">${item.content}</textarea></div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-sm">Saqlash</button>
+          </form>
+        `;
+      }
+
+      document.getElementById('universal-modal').classList.remove('hidden');
+    }
+
+    function saveAdminForm(e, type, id) {
+      e.preventDefault();
+      if (type === 'faculties') {
+        const payload = {
+          name: document.getElementById('af-name').value.trim(),
+          dean: document.getElementById('af-dean').value.trim(),
+          studentsCount: Number(document.getElementById('af-stu').value),
+          teachersCount: Number(document.getElementById('af-tch').value),
+          shortDesc: document.getElementById('af-desc').value.trim()
+        };
+        if (id) {
+          const idx = DB.faculties.findIndex(x => x.id === id);
+          DB.faculties[idx] = { ...DB.faculties[idx], ...payload };
+        } else {
+          DB.faculties.push({
+            id: 'fac-' + Date.now(),
+            ...payload,
+            deanBio: 'Tajribali professor-o\'qituvchi va fakultet rahbari.',
+            photo: PHOTOS.aboutBuilding,
+            fullDesc: payload.shortDesc,
+            departments: ['Umumiy akademik kafedra'],
+            programs: ['Bakalavriat dasturi']
+          });
+        }
+      } else if (type === 'students') {
+        const facId = document.getElementById('as-fac').value;
+        const facObj = DB.faculties.find(f => f.id === facId);
+        const payload = {
+          fullName: document.getElementById('as-name').value.trim(),
+          facultyId: facId,
+          facultyName: facObj ? facObj.name : 'Fakultet',
+          direction: document.getElementById('as-dir').value.trim(),
+          group: document.getElementById('as-grp').value.trim(),
+          year: Number(document.getElementById('as-yr').value),
+          gpa: document.getElementById('as-gpa').value.trim()
+        };
+        if (id) {
+          const idx = DB.students.findIndex(x => x.id === id);
+          DB.students[idx] = { ...DB.students[idx], ...payload };
+        } else {
+          DB.students.unshift({
+            id: 'STU-' + Math.floor(1000 + Math.random() * 9000),
+            ...payload,
+            photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80',
+            academicNote: 'Faol talaba.'
+          });
+        }
+      } else if (type === 'teachers') {
+        const facId = document.getElementById('at-fac').value;
+        const facObj = DB.faculties.find(f => f.id === facId);
+        const payload = {
+          fullName: document.getElementById('at-name').value.trim(),
+          degree: document.getElementById('at-deg').value.trim(),
+          facultyId: facId,
+          facultyName: facObj ? facObj.name : 'Fakultet',
+          email: document.getElementById('at-email').value.trim()
+        };
+        if (id) {
+          const idx = DB.teachers.findIndex(x => x.id === id);
+          DB.teachers[idx] = { ...DB.teachers[idx], ...payload };
+        } else {
+          DB.teachers.unshift({
+            id: 'TCH-' + Date.now(),
+            ...payload,
+            department: 'Akademik kafedra',
+            subjects: ['Maxsus fan'],
+            photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80',
+            bio: 'Universitet professor-o\'qituvchisi.'
+          });
+        }
+      } else if (type === 'schedule') {
+        const payload = {
+          day: document.getElementById('asc-day').value,
+          group: document.getElementById('asc-grp').value.trim(),
+          subject: document.getElementById('asc-sub').value.trim(),
+          teacher: document.getElementById('asc-tch').value.trim(),
+          room: document.getElementById('asc-room').value.trim(),
+          startTime: document.getElementById('asc-start').value.trim(),
+          endTime: document.getElementById('asc-end').value.trim()
+        };
+        if (id) {
+          const idx = DB.schedule.findIndex(x => x.id === id);
+          DB.schedule[idx] = { ...DB.schedule[idx], ...payload };
+        } else {
+          DB.schedule.push({
+            id: 'SCH-' + Date.now(),
+            facultyId: DB.faculties[0]?.id || 'fac-it',
+            direction: 'Dasturiy injiniring',
+            year: 3,
+            color: 'gold',
+            ...payload
+          });
+        }
+      } else if (type === 'news') {
+        const payload = {
+          title: document.getElementById('an-title').value.trim(),
+          category: document.getElementById('an-cat').value,
+          date: document.getElementById('an-date').value,
+          shortDesc: document.getElementById('an-short').value.trim(),
+          content: document.getElementById('an-content').value.trim()
+        };
+        if (id) {
+          const idx = DB.news.findIndex(x => x.id === id);
+          DB.news[idx] = { ...DB.news[idx], ...payload };
+        } else {
+          DB.news.unshift({
+            id: 'NEWS-' + Date.now(),
+            featured: false,
+            photo: PHOTOS.lectureHall,
+            ...payload
+          });
+        }
+      }
+
+      saveDB(DB);
+      closeUniversalModal();
+      showToast("Ma'lumot muvaffaqiyatli saqlandi!", "success");
+      renderCurrentRoute();
+    }
+
+    function deleteAdminItem(type, id) {
+      document.getElementById('modal-title').textContent = "O'chirishni tasdiqlang";
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">Haqiqatan ham ushbu yozuvni o'chirmoqchimisiz? Bu amalni ortga qaytarib bo'lmaydi.</p>
+        <div class="flex justify-end gap-3">
+          <button onclick="closeUniversalModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-xs font-bold">Bekor qilish</button>
+          <button onclick="confirmDeleteAdminItem('${type}', '${id}')" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Ha, o'chirilsin</button>
+        </div>
+      `;
+      document.getElementById('universal-modal').classList.remove('hidden');
+    }
+
+    function confirmDeleteAdminItem(type, id) {
+      DB[type] = DB[type].filter(x => x.id !== id);
+      saveDB(DB);
+      closeUniversalModal();
+      showToast("Yozuv o'chirildi", "info");
+      renderCurrentRoute();
+    }
+
+    // =========================================================================
+    // 6. UI UTILITIES (SEARCH, MODALS, TOASTS, COUNTERS, DARK MODE)
+    // =========================================================================
+    function openGlobalSearch() {
+      document.getElementById('global-search-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('global-search-input').focus(), 50);
+    }
+
+    function closeGlobalSearch() {
+      document.getElementById('global-search-modal').classList.add('hidden');
+    }
+
+    function runGlobalSearch(query) {
+      const box = document.getElementById('global-search-results');
+      const q = query.trim().toLowerCase();
+      if (q.length < 2) {
+        box.innerHTML = `<p class="text-slate-400 text-center py-6">Qidirish uchun kamida 2 ta harf kiriting...</p>`;
+        return;
+      }
+
+      const facMatches = DB.faculties.filter(f => f.name.toLowerCase().includes(q));
+      const stuMatches = DB.students.filter(s => s.fullName.toLowerCase().includes(q));
+      const tchMatches = DB.teachers.filter(t => t.fullName.toLowerCase().includes(q));
+      const newsMatches = DB.news.filter(n => n.title.toLowerCase().includes(q));
+
+      let html = '';
+      facMatches.forEach(f => {
+        html += `<div onclick="closeGlobalSearch(); navigate('faculty-details', '${f.id}')" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer"><span class="text-[10px] font-bold uppercase text-gold-500">Fakultet</span><div class="font-bold">${f.name}</div></div>`;
+      });
+      stuMatches.forEach(s => {
+        html += `<div onclick="closeGlobalSearch(); navigate('student-details', '${s.id}')" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer"><span class="text-[10px] font-bold uppercase text-emerald-500">Talaba</span><div class="font-bold">${s.fullName} (${s.group})</div></div>`;
+      });
+      tchMatches.forEach(t => {
+        html += `<div onclick="closeGlobalSearch(); navigate('teachers')" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer"><span class="text-[10px] font-bold uppercase text-blue-500">O'qituvchi</span><div class="font-bold">${t.fullName}</div></div>`;
+      });
+      newsMatches.forEach(n => {
+        html += `<div onclick="closeGlobalSearch(); navigate('news-details', '${n.id}')" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer"><span class="text-[10px] font-bold uppercase text-purple-500">Yangilik</span><div class="font-bold">${n.title}</div></div>`;
+      });
+
+      box.innerHTML = html || `<p class="text-slate-400 text-center py-6">Hech qanday natija topilmadi.</p>`;
+    }
+
+    function openGalleryLightbox(url, title) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = `
+        <img src="${url}" onerror="imgFallback(this)" alt="${title}" class="w-full max-h-[65vh] object-cover rounded-xl" />
+      `;
+      document.getElementById('universal-modal').classList.remove('hidden');
+    }
+
+    function closeUniversalModal() {
+      document.getElementById('universal-modal').classList.add('hidden');
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('uhub_theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('hamburger-open');
+      const closeIcon = document.getElementById('hamburger-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function handleLangChange(lang) {
+      if (lang === 'UZ') {
+        showToast("Interfeys tili: O'zbek tili (faol)", "info");
+      } else {
+        showToast(`${lang} til paketi tanlandi (Asosiy akademik portal O'zbek tilida)`, "info");
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-navy-900 text-white border border-gold-500/40'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 page-fade ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function initCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = Number(el.getAttribute('data-target') || 0);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target.toLocaleString('uz-UZ') + (target >= 100 ? '+' : '');
+            clearInterval(timer);
+          } else {
+            el.textContent = current.toLocaleString('uz-UZ');
+          }
+        }, 25);
+      });
+    }
+
+    function formatDateUz(isoDate) {
+      const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+      const parts = (isoDate || '').split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${Number(parts[2])}-${months[Number(parts[1]) - 1]}, ${parts[0]}-yil`;
+    }
+
+    // Keyboard ESC handler & Scroll listener
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeGlobalSearch();
+        closeUniversalModal();
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('back-to-top');
+      if (window.scrollY > 400) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('uhub_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      updateActiveNav();
+      renderCurrentRoute();
+    });
+  </script>
+</body>
+</html>
